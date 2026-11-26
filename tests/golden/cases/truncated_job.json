@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1",
+  "id": "truncated_job",
+  "data": "mixed",
+  "status": "mvp",
+  "description": "A job cut off after the frequency block: no thermochemistry, no normal-termination line. Its G cell stays empty; nothing is borrowed from the electronic energy.",
+  "measured_gap": {"tool": "GoodVibes 4.4.0 --check", "result": "caught"},
+  "study": {
+    "schema_version": "0.1",
+    "series": "dvb-truncated",
+    "purpose": "conformer_ranking",
+    "target": "G",
+    "reference": "ir",
+    "records": [
+      {"id": "ir", "file": "dvb_ir.out"},
+      {"id": "cut", "file": "SYN_truncated.out"}
+    ]
+  },
+  "expected": {
+    "records": {
+      "ir": {"decision": "eligible", "reason_fields": [], "relative_energy_kj_mol": 0.0},
+      "cut": {"decision": "insufficient_evidence", "reason_fields": ["termination.normal", "energy.G"], "relative_energy_kj_mol": null}
+    }
+  },
+  "reviewed_by_human": false
+}

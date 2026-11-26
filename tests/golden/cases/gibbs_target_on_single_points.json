@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1",
+  "id": "gibbs_target_on_single_points",
+  "data": "real",
+  "status": "mvp",
+  "description": "Target G on single-point files: no record has a Gibbs energy, so no cell is filled from E and the report asks for an eligible reference.",
+  "study": {
+    "schema_version": "0.1",
+    "series": "water-hf-gibbs-requested",
+    "purpose": "conformer_ranking",
+    "target": "G",
+    "reference": "cpcm",
+    "records": [
+      {"id": "cpcm", "file": "water_hf_solvent_cpcm.log"},
+      {"id": "cpcm_again", "file": "water_hf_solvent_cpcm.log", "note": "same file under a second id"}
+    ]
+  },
+  "expected": {
+    "reference_error": "reference_not_eligible",
+    "records": {
+      "cpcm": {"decision": "insufficient_evidence", "reason_fields": ["energy.G"], "relative_energy_kj_mol": null},
+      "cpcm_again": {"decision": "insufficient_evidence", "reason_fields": ["energy.G"], "relative_energy_kj_mol": null}
+    }
+  },
+  "reviewed_by_human": false
+}

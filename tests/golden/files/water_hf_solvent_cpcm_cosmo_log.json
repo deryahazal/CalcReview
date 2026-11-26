@@ -1,0 +1,124 @@
+{
+  "schema_version": "0.1",
+  "file": "water_hf_solvent_cpcm_cosmo.log",
+  "kind": "real",
+  "job": "SP",
+  "reviewed_by_human": false,
+  "fields": {
+    "program.version": {
+      "value": "6.0.1",
+      "origin": "output_line",
+      "line": 54,
+      "quote": "Program Version 6.0.1"
+    },
+    "termination.normal": {
+      "value": true,
+      "origin": "output_line",
+      "line": 818,
+      "quote": "****ORCA TERMINATED NORMALLY****"
+    },
+    "job.type": {
+      "value": "SP",
+      "origin": "input_echo",
+      "line": 184,
+      "quote": "TightSCF SP CPCM"
+    },
+    "geometry.optimization": {
+      "value": "not_requested",
+      "origin": "input_echo",
+      "line": 184,
+      "quote": "TightSCF SP CPCM"
+    },
+    "scf.converged": {
+      "value": true,
+      "origin": "output_line",
+      "line": 500,
+      "quote": "SCF CONVERGED AFTER   9 CYCLES"
+    },
+    "scf.convergence_level": {
+      "value": "TightSCF",
+      "origin": "input_echo",
+      "line": 184,
+      "quote": "TightSCF"
+    },
+    "molecule.charge": {
+      "value": 0,
+      "origin": "output_line",
+      "line": 362,
+      "quote": "Total Charge           Charge          ....    0"
+    },
+    "molecule.multiplicity": {
+      "value": 1,
+      "origin": "output_line",
+      "line": 363,
+      "quote": "Multiplicity           Mult            ....    1"
+    },
+    "method.hamiltonian": {
+      "value": "HF",
+      "origin": "output_line",
+      "line": 356,
+      "quote": "Hartree-Fock(GTOs)"
+    },
+    "basis.orbital": {
+      "value": "STO-3G",
+      "origin": "output_line",
+      "line": 168,
+      "quote": "Your calculation utilizes the basis: STO-3G"
+    },
+    "approx.ri": {
+      "value": "none",
+      "origin": "input_echo",
+      "line": 184,
+      "quote": "NOCOSX NORI"
+    },
+    "dispersion": {
+      "value": "none",
+      "origin": "not_found",
+      "searched": "whole file",
+      "note": "no dispersion block printed; keyword line has no dispersion"
+    },
+    "energy.G": {
+      "value": null,
+      "origin": "not_found",
+      "searched": "whole file",
+      "note": "single point: no thermochemistry block"
+    },
+    "solvation.model": {
+      "value": "CPCM",
+      "origin": "output_line",
+      "line": 453,
+      "quote": "CPCM SOLVATION MODEL"
+    },
+    "solvation.epsilon_function": {
+      "value": "COSMO",
+      "origin": "output_line",
+      "line": 463,
+      "quote": "Epsilon function type                           ...        COSMO"
+    },
+    "solvation.solvent": {
+      "value": "CUSTOM",
+      "origin": "output_line",
+      "line": 464,
+      "quote": "Solvent:                                          ... CUSTOM"
+    },
+    "solvation.epsilon": {
+      "value": 2.3741,
+      "origin": "output_line",
+      "line": 456,
+      "quote": "2.3741"
+    },
+    "solvation.refrac": {
+      "value": 1.497,
+      "origin": "output_line",
+      "line": 457,
+      "quote": "1.4970"
+    },
+    "energy.E_final": {
+      "value": -74.967076650145,
+      "origin": "output_line",
+      "line": 652,
+      "quote": "FINAL SINGLE POINT ENERGY       -74.967076650145",
+      "unit": "Eh"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+
+# Third-party sample outputs are fetched by scripts/fetch_samples.py, not committed
+# (redistribution terms of ORCA output text not yet confirmed; see data/external/README.md).
+data/external/*
+!data/external/README.md
+!data/external/manifest.json
+
+# Generated reports and scratch runs
+review/
+rival_runs/
+GoodVibes_output.dat
+QCORR-run_*
+
+# ORCA scratch files from running the ethanediol series locally
+data/series/ethanediol/runs/
+*.gbw
+*.tmp
+*.densities
+*.engrad
+*.opt
+*.hess
+*_property.txt
+*.property.txt
+*.bibtex

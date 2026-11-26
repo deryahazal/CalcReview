@@ -1,0 +1,28 @@
+{
+  "schema_version": "0.1",
+  "id": "solvent_effect_purpose",
+  "data": "real",
+  "status": "mvp",
+  "description": "Same three water files as the two mismatch cases, but the study's purpose is the solvent effect itself. Solvation fields are allowed to vary, so every record is eligible. Same files, different question, different correct decision.",
+  "study": {
+    "schema_version": "0.1",
+    "series": "water-hf-solvent-effect",
+    "purpose": "solvent_effect",
+    "target": "E",
+    "reference": "cpcm",
+    "records": [
+      {"id": "cpcm", "file": "water_hf_solvent_cpcm.log"},
+      {"id": "cosmo", "file": "water_hf_solvent_cpcm_cosmo.log"},
+      {"id": "smd", "file": "water_hf_solvent_smd.log"}
+    ],
+    "allowed_to_vary": ["solvation.model", "solvation.epsilon_function", "solvation.solvent", "solvation.epsilon", "solvation.refrac"]
+  },
+  "expected": {
+    "records": {
+      "cpcm": {"decision": "eligible", "reason_fields": [], "relative_energy_kj_mol": 0.0},
+      "cosmo": {"decision": "eligible", "reason_fields": [], "relative_energy_kj_mol": 1.564657},
+      "smd": {"decision": "eligible", "reason_fields": [], "relative_energy_kj_mol": 0.015655}
+    }
+  },
+  "reviewed_by_human": false
+}

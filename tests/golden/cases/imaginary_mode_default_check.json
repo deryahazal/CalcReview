@@ -1,0 +1,32 @@
+{
+  "schema_version": "0.1",
+  "id": "imaginary_mode_default_check",
+  "data": "mixed",
+  "status": "mvp",
+  "description": "A structure with a -243.87 cm-1 imaginary mode must be excluded from a minima ranking without any extra option, and must get no Boltzmann weight. The eligible record then carries all of the weight.",
+  "measured_gap": {"tool": "GoodVibes 4.4.0 --check --boltz", "result": "missed", "note": "no warning without --imag; Boltzmann weight 0.295"},
+  "study": {
+    "schema_version": "0.1",
+    "series": "dvb-imaginary",
+    "purpose": "conformer_ranking",
+    "target": "G",
+    "reference": "ir",
+    "records": [
+      {"id": "ir", "file": "dvb_ir.out"},
+      {"id": "imag", "file": "SYN_imag.out"}
+    ]
+  },
+  "expected": {
+    "records": {
+      "ir": {"decision": "eligible", "reason_fields": [], "relative_energy_kj_mol": 0.0, "boltzmann_weight": 1.0},
+      "imag": {
+        "decision": "mismatch",
+        "reason_fields": ["stationary_point.n_imaginary"],
+        "relative_energy_kj_mol": null,
+        "boltzmann_weight": null,
+        "evidence": [{"file": "SYN_imag.out", "line": 1434}]
+      }
+    }
+  },
+  "reviewed_by_human": false
+}

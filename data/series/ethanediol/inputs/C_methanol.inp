@@ -1,0 +1,22 @@
+# CalcReview ethanediol series - record C_methanol (conformer C)
+# Deviation from reference: different solvent
+! B3LYP D3BJ def2-SVP TightSCF Opt Freq CPCM(methanol)
+%pal
+  nprocs 4
+end
+%maxcore 1000
+%output
+  JSONPropFile true
+end
+* xyz 0 1
+  O      1.31582250     0.86904919    -0.13899284
+  C      0.76011459    -0.44031794    -0.02552100
+  C     -0.74179582    -0.38585357    -0.27049366
+  O     -1.34686878     0.53070474     0.64051505
+  H      1.09309583     1.32675249     0.69172738
+  H      0.98270082    -0.81440689     0.97908877
+  H      1.24690335    -1.08908819    -0.75905183
+  H     -1.19234321    -1.37126373    -0.12248151
+  H     -0.96363241    -0.04556634    -1.28721448
+  H     -1.15399688     1.41999024     0.29242412
+*

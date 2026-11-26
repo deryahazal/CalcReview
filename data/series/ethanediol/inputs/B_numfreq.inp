@@ -1,0 +1,22 @@
+# CalcReview ethanediol series - record B_numfreq (conformer B)
+# Deviation from reference: numerical instead of analytic Hessian
+! B3LYP D3BJ def2-SVP TightSCF Opt NumFreq CPCM(water)
+%pal
+  nprocs 4
+end
+%maxcore 1000
+%output
+  JSONPropFile true
+end
+* xyz 0 1
+  O     -1.60644614     0.21614115     0.52661446
+  C     -0.70539147    -0.24108423    -0.47950500
+  C      0.66624012     0.38862542    -0.26589920
+  O      1.14909725     0.03229933     1.03101408
+  H     -1.07751827     0.29638110     1.34496597
+  H     -0.64804758    -1.33071230    -0.39652883
+  H     -1.11272620     0.02257900    -1.45918920
+  H      0.59598169     1.48003991    -0.29499626
+  H      1.38502271     0.05508517    -1.01977962
+  H      1.35378788    -0.91935454     1.01330360
+*

@@ -1,0 +1,22 @@
+# The "60-second demo" from the plan, on real ORCA outputs once the series is run.
+# A and B: reference protocol. C: different solvent. D: single point only (no G).
+schema_version: "0.1"
+series: ethanediol-conformers-demo
+purpose: conformer_ranking
+target: G
+reference: lowest_eligible
+records:
+  - {id: A, file: A.out, conformer: A}
+  - {id: B, file: B.out, conformer: B}
+  - {id: C, file: C_methanol.out, conformer: C}
+  - {id: D, file: D_sp.out, conformer: D}
+thermo:
+  temperature_K: 298.15
+  standard_state: 1atm
+expected_protocol:
+  method.functional: B3LYP
+  basis.orbital: def2-SVP
+  dispersion: D3BJ
+  solvation.model: CPCM
+  solvation.solvent: WATER
+decimals: 2

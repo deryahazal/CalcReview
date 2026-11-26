@@ -1,0 +1,11 @@
+# Deliberately invalid: used by the tests to check that schema errors are reported.
+# Problems: unknown target "H", record without "file", unknown field in allowed_to_vary.
+schema_version: "0.1"
+series: broken-example
+purpose: conformer_ranking
+target: H
+reference: A
+records:
+  - id: A
+allowed_to_vary:
+  - solvent

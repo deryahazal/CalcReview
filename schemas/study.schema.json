@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/calcreview/calcreview/schemas/study.schema.json",
+  "title": "CalcReview study definition",
+  "description": "Declares which calculations belong together, which energy is compared and which protocol fields must be identical. Draft v0.1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "series", "purpose", "target", "reference", "records"],
+  "properties": {
+    "schema_version": {"const": "0.1"},
+    "series": {"type": "string", "minLength": 1, "description": "Human-readable name of the series."},
+    "purpose": {
+      "enum": ["conformer_ranking", "solvent_effect", "protocol_review"],
+      "description": "conformer_ranking: same molecule, same protocol, rank conformers. solvent_effect: the solvent is the experimental variable. protocol_review: list settings side by side, no ranking."
+    },
+    "target": {"enum": ["E", "G"], "description": "Energy type to compare: final electronic energy or Gibbs free energy."},
+    "reference": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Record id of the reference, or 'lowest_eligible' (chosen only among eligible records and written to the report)."
+    },
+    "records": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "file"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+$"},
+          "file": {"type": "string", "minLength": 1, "description": "Path relative to the outputs folder."},
+          "conformer": {"type": "string", "description": "User-declared conformer identity (the program cannot infer it from the formula)."},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "allowed_to_vary": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/field"},
+      "uniqueItems": true,
+      "description": "Fingerprint fields that may differ between records. Defaults are derived from 'purpose'."
+    },
+    "expected_protocol": {
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/field"},
+      "description": "Optional user declaration of the intended protocol. Stored as origin 'user'; it never overrides what the output shows."
+    },
+    "thermo": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "temperature_K": {"type": "number", "exclusiveMinimum": 0},
+        "standard_state": {"enum": ["1atm", "1M"]}
+      }
+    },
+    "minimum_required": {
+      "type": "boolean",
+      "default": true,
+      "description": "Require evidence of a true minimum (no significant imaginary mode) for every ranked record."
+    },
+    "decimals": {"type": "integer", "minimum": 0, "maximum": 6, "default": 2}
+  },
+  "$defs": {
+    "field": {
+      "enum": [
+        "program.version", "job.type", "scf.convergence_level",
+        "molecule.charge", "molecule.multiplicity",
+        "method.hamiltonian", "method.functional", "basis.orbital", "dispersion",
+        "approx.ri", "basis.auxiliary", "grid.angular_max",
+        "solvation.model", "solvation.epsilon_function", "solvation.solvent",
+        "solvation.epsilon", "solvation.refrac",
+        "thermo.hessian_method", "thermo.temperature_K", "thermo.pressure_atm",
+        "thermo.entropy_model", "thermo.program"
+      ]
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "schema_version": "0.1",
+  "file": "SYN_truncated.out",
+  "kind": "synthetic",
+  "job": "Freq",
+  "derived_from": "dvb_ir.out",
+  "reviewed_by_human": false,
+  "fields": {
+    "program.version": {
+      "value": "6.0.1",
+      "origin": "output_line",
+      "line": 54,
+      "quote": "Program Version 6.0.1"
+    },
+    "termination.normal": {
+      "value": false,
+      "origin": "not_found",
+      "searched": "lines 1-1949 (end of file)",
+      "note": "file ends after the frequency block"
+    },
+    "job.type": {
+      "value": "Freq",
+      "origin": "input_echo",
+      "line": 189,
+      "quote": "b3lyp sto-3g usesym freq"
+    },
+    "geometry.optimization": {
+      "value": "not_requested",
+      "origin": "input_echo",
+      "line": 189,
+      "quote": "b3lyp sto-3g usesym freq"
+    },
+    "scf.converged": {
+      "value": true,
+      "origin": "output_line",
+      "line": 783,
+      "quote": "SCF CONVERGED AFTER   8 CYCLES"
+    },
+    "molecule.charge": {
+      "value": 0,
+      "origin": "output_line",
+      "line": 641,
+      "quote": "Total Charge           Charge          ....    0"
+    },
+    "molecule.multiplicity": {
+      "value": 1,
+      "origin": "output_line",
+      "line": 642,
+      "quote": "Multiplicity           Mult            ....    1"
+    },
+    "method.hamiltonian": {
+      "value": "DFT",
+      "origin": "output_line",
+      "line": 620,
+      "quote": "Exchange Functional    Exchange        .... B88"
+    },
+    "method.functional": {
+      "value": "B3LYP",
+      "origin": "input_echo",
+      "line": 189,
+      "quote": "b3lyp"
+    },
+    "basis.orbital": {
+      "value": "STO-3G",
+      "origin": "output_line",
+      "line": 169,
+      "quote": "Your calculation utilizes the basis: STO-3G"
+    },
+    "approx.ri": {
+      "value": "RIJCOSX",
+      "origin": "output_line",
+      "line": 635,
+      "quote": "RIJ-COSX (HFX calculated with COS-X)).... on"
+    },
+    "grid.angular_max": {
+      "value": "4 (Lebedev-302)",
+      "origin": "output_line",
+      "line": 524,
+      "quote": "AngularGrid ... 4 (Lebedev-302)"
+    },
+    "dispersion": {
+      "value": "none",
+      "origin": "not_found",
+      "searched": "whole file",
+      "note": "no dispersion block printed; keyword line has no dispersion"
+    },
+    "solvation.model": {
+      "value": "none",
+      "origin": "not_found",
+      "searched": "whole file",
+      "note": "no CPCM block and none requested in the input echo; recorded as gas phase on that basis, not by default"
+    },
+    "energy.E_final": {
+      "value": -382.055107107616,
+      "origin": "output_line",
+      "line": 1232,
+      "quote": "FINAL SINGLE POINT ENERGY      -382.055107107616",
+      "unit": "Eh"
+    },
+    "thermo.hessian_method": {
+      "value": "analytic",
+      "origin": "output_line",
+      "line": 1357,
+      "quote": "SCF Hessian                             ... YES"
+    },
+    "stationary_point.lowest_mode_cm": {
+      "value": 43.87,
+      "origin": "output_line",
+      "line": 1434,
+      "quote": "6:      43.87 cm**-1"
+    },
+    "stationary_point.n_imaginary": {
+      "value": 0,
+      "origin": "output_line",
+      "line": 1434,
+      "quote": "6:      43.87 cm**-1"
+    },
+    "thermo.temperature_K": {
+      "value": null,
+      "origin": "not_found",
+      "searched": "lines 1-1949 (end of file)",
+      "note": "file ends after the frequency block"
+    },
+    "thermo.pressure_atm": {
+      "value": null,
+      "origin": "not_found",
+      "searched": "lines 1-1949 (end of file)",
+      "note": "file ends after the frequency block"
+    },
+    "thermo.entropy_model": {
+      "value": null,
+      "origin": "not_found",
+      "searched": "lines 1-1949 (end of file)",
+      "note": "file ends after the frequency block"
+    },
+    "thermo.program": {
+      "value": null,
+      "origin": "not_found",
+      "searched": "lines 1-1949 (end of file)",
+      "note": "file ends after the frequency block"
+    },
+    "energy.G": {
+      "value": null,
+      "origin": "not_found",
+      "searched": "lines 1-1949 (end of file)",
+      "note": "file ends after the frequency block"
+    },
+    "energy.G_minus_Eel": {
+      "value": null,
+      "origin": "not_found",
+      "searched": "lines 1-1949 (end of file)",
+      "note": "file ends after the frequency block"
+    }
+  }
+}

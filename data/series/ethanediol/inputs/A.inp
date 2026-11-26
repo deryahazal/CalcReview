@@ -1,0 +1,22 @@
+# CalcReview ethanediol series - record A (conformer A)
+# Deviation from reference: reference protocol
+! B3LYP D3BJ def2-SVP TightSCF Opt Freq CPCM(water)
+%pal
+  nprocs 4
+end
+%maxcore 1000
+%output
+  JSONPropFile true
+end
+* xyz 0 1
+  O     -1.59898225     0.51686950     0.45809510
+  C     -0.82833773    -0.26936256    -0.44912478
+  C      0.64421681     0.09545126    -0.30844180
+  O      1.04560056    -0.14625403     1.04136354
+  H     -1.12603284     0.44708064     1.31133934
+  H     -1.18582071    -0.08174174    -1.46512511
+  H     -0.99559422    -1.32137815    -0.19800326
+  H      1.26273222    -0.50848573    -0.97817505
+  H      0.79942326     1.15850808    -0.51664924
+  H      1.98279489     0.10931273     1.10472125
+*

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/calcreview/calcreview/schemas/golden_case.schema.json",
+  "title": "CalcReview golden acceptance case",
+  "description": "A study definition plus the decisions CalcReview must produce. Keys present under a record are checked; absent keys are not.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "data", "status", "description", "study", "expected", "reviewed_by_human"],
+  "properties": {
+    "schema_version": {"const": "0.1"},
+    "id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "data": {"enum": ["real", "synthetic", "mixed"]},
+    "status": {"enum": ["mvp", "v1"], "description": "v1 cases are skipped until the feature they need exists."},
+    "description": {"type": "string"},
+    "measured_gap": {
+      "type": "object",
+      "description": "What an existing tool did on the same files (from scripts/rival_check.py).",
+      "properties": {"tool": {"type": "string"}, "result": {"enum": ["caught", "missed"]}, "note": {"type": "string"}}
+    },
+    "study": {"$ref": "study.schema.json"},
+    "tolerance_kj_mol": {"type": "number", "exclusiveMinimum": 0, "default": 0.001},
+    "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["records"],
+      "properties": {
+        "reference_error": {"enum": ["reference_not_eligible", "reference_missing"]},
+        "records": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["decision"],
+            "properties": {
+              "decision": {"enum": ["eligible", "mismatch", "insufficient_evidence", "not_applicable"]},
+              "reason_fields": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+              "relative_energy_kj_mol": {"type": ["number", "null"]},
+              "boltzmann_weight": {"type": ["number", "null"]},
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["file", "line"],
+                  "properties": {"file": {"type": "string"}, "line": {"type": "integer", "minimum": 1}}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "reviewed_by_human": {"type": "boolean", "description": "false until the project's chemist has checked the expected decisions."}
+  }
+}

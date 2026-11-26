@@ -1,0 +1,18 @@
+# Rank two water single points as if they were "the same protocol".
+# CalcReview should exclude the COSMO record: same epsilon and same input line,
+# but a different dielectric function (1.56 kJ/mol shift).
+schema_version: "0.1"
+series: water-hf-solvent-demo
+purpose: conformer_ranking
+target: E
+reference: cpcm
+records:
+  - id: cpcm
+    file: water_hf_solvent_cpcm.log
+  - id: cosmo
+    file: water_hf_solvent_cpcm_cosmo.log
+expected_protocol:
+  method.hamiltonian: HF
+  basis.orbital: STO-3G
+  solvation.model: CPCM
+decimals: 2

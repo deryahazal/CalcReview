@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.1",
+  "series": "ethanediol",
+  "status": "pending_run",
+  "reviewed_by_human": false,
+  "study": "target G, purpose conformer_ranking, reference protocol = B3LYP D3BJ def2-SVP TightSCF Opt Freq CPCM(water)",
+  "note": "Decisions for A-D assume the ORCA run finishes normally, the optimisation converges and no imaginary mode remains. Those conditions are checked against the real outputs after the run; if a conformer collapses into another one, the duplicate is recorded instead. Relative energies are filled in only after the run.",
+  "records": {
+    "A": {"expected": "eligible", "condition": "converged minimum"},
+    "B": {"expected": "eligible", "condition": "converged minimum"},
+    "C": {"expected": "eligible", "condition": "converged minimum"},
+    "D": {"expected": "eligible", "condition": "converged minimum"},
+    "B_numfreq": {"expected": "mismatch", "reason_fields": ["thermo.hessian_method"]},
+    "C_methanol": {"expected": "mismatch", "reason_fields": ["solvation.solvent", "solvation.epsilon", "solvation.refrac"]},
+    "C_nocosx": {"expected": "mismatch", "reason_fields": ["approx.ri"]},
+    "D_defgrid1": {"expected": "mismatch", "reason_fields": ["grid.angular_max"], "condition": "exact grid fields to be confirmed from the output"},
+    "D_sp": {"expected": "insufficient_evidence", "reason_fields": ["energy.G", "geometry.optimization"]},
+    "A_maxiter2": {"expected": "mismatch", "reason_fields": ["geometry.optimization"], "condition": "whether ORCA still runs the frequency step after a non-converged optimisation is to be recorded from the output"}
+  }
+}

@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "calcreview"
+version = "0.0.1"
+description = "Auditable relative-energy tables from ORCA outputs: every value linked to its source line, every exclusion explained."
+readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = [
+    # cclib 1.8.1 (latest stable) crashes on ORCA 6.0.1 outputs; 2.0a1 returns empty data.
+    # 1.9rc2 is the only release that parsed all reference files (see scripts/rival_check.py).
+    "cclib==1.9rc2",
+    "pyyaml>=6",
+    "jsonschema>=4.18",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    # Pinned so scripts/rival_check.py reproduces the 2026-11-26 comparison.
+    "goodvibes==4.4.0",
+]
+series = [
+    # Only needed to regenerate the ethanediol conformer inputs.
+    "rdkit>=2024.9",
+]
+
+[project.scripts]
+calcreview = "calcreview.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "golden: acceptance tests against hand-written expected decisions (red until implemented)",
+]

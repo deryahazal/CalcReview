@@ -1,0 +1,5 @@
+# Keep LF everywhere so line numbers, hashes and ORCA inputs are identical on all platforms.
+* text=auto eol=lf
+*.inp text eol=lf
+*.out text eol=lf
+*.log text eol=lf

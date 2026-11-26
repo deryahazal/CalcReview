@@ -1,0 +1,24 @@
+{
+  "schema_version": "0.1",
+  "id": "gibbs_column_mixing",
+  "data": "real",
+  "status": "v1",
+  "description": "v1 (needs GoodVibes JSON input). ORCA's printed G for dvb_ir.out uses quasi-RRHO entropy (line 2072); GoodVibes' G(T) column for the same file is RRHO and 2.50 kJ/mol lower. A series that takes G from ORCA for one record and from GoodVibes G(T) for another must be flagged on thermo.entropy_model / thermo.program. Until GoodVibes input exists, the case only checks that ORCA's entropy model is recorded.",
+  "measured_gap": {"tool": "GoodVibes 4.4.0", "result": "missed", "note": "G(T) and qh-G(T) printed side by side with no note about which matches ORCA"},
+  "study": {
+    "schema_version": "0.1",
+    "series": "dvb-gibbs-column",
+    "purpose": "conformer_ranking",
+    "target": "G",
+    "reference": "ir",
+    "records": [
+      {"id": "ir", "file": "dvb_ir.out"}
+    ]
+  },
+  "expected": {
+    "records": {
+      "ir": {"decision": "eligible", "reason_fields": [], "relative_energy_kj_mol": 0.0, "evidence": [{"file": "dvb_ir.out", "line": 2072}]}
+    }
+  },
+  "reviewed_by_human": false
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1",
+  "id": "hessian_allowed_to_vary",
+  "data": "real",
+  "status": "mvp",
+  "description": "Positive control with real numbers: the same two files when the study explicitly allows the Hessian method to vary (a method comparison). Both are eligible and the relative Gibbs energy must be computed without rounding first.",
+  "study": {
+    "schema_version": "0.1",
+    "series": "dvb-hessian-method-comparison",
+    "purpose": "protocol_review",
+    "target": "G",
+    "reference": "ir",
+    "records": [
+      {"id": "ir", "file": "dvb_ir.out"},
+      {"id": "raman", "file": "dvb_raman.out"}
+    ],
+    "allowed_to_vary": ["thermo.hessian_method"]
+  },
+  "expected": {
+    "records": {
+      "ir": {"decision": "eligible", "reason_fields": [], "relative_energy_kj_mol": 0.0},
+      "raman": {"decision": "eligible", "reason_fields": [], "relative_energy_kj_mol": -1.73199}
+    }
+  },
+  "reviewed_by_human": false
+}

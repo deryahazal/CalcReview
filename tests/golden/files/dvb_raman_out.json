@@ -1,0 +1,156 @@
+{
+  "schema_version": "0.1",
+  "file": "dvb_raman.out",
+  "kind": "real",
+  "job": "NumFreq",
+  "reviewed_by_human": false,
+  "fields": {
+    "program.version": {
+      "value": "6.0.1",
+      "origin": "output_line",
+      "line": 54,
+      "quote": "Program Version 6.0.1"
+    },
+    "termination.normal": {
+      "value": true,
+      "origin": "output_line",
+      "line": 2622,
+      "quote": "****ORCA TERMINATED NORMALLY****"
+    },
+    "job.type": {
+      "value": "NumFreq",
+      "origin": "input_echo",
+      "line": 198,
+      "quote": "b3lyp sto-3g usesym numfreq"
+    },
+    "geometry.optimization": {
+      "value": "not_requested",
+      "origin": "input_echo",
+      "line": 198,
+      "quote": "b3lyp sto-3g usesym numfreq"
+    },
+    "scf.converged": {
+      "value": true,
+      "origin": "output_line",
+      "line": 726,
+      "quote": "SCF CONVERGED AFTER  10 CYCLES"
+    },
+    "molecule.charge": {
+      "value": 0,
+      "origin": "output_line",
+      "line": 597,
+      "quote": "Total Charge           Charge          ....    0"
+    },
+    "molecule.multiplicity": {
+      "value": 1,
+      "origin": "output_line",
+      "line": 598,
+      "quote": "Multiplicity           Mult            ....    1"
+    },
+    "method.hamiltonian": {
+      "value": "DFT",
+      "origin": "output_line",
+      "line": 576,
+      "quote": "Exchange Functional    Exchange        .... B88"
+    },
+    "method.functional": {
+      "value": "B3LYP",
+      "origin": "input_echo",
+      "line": 198,
+      "quote": "b3lyp"
+    },
+    "basis.orbital": {
+      "value": "STO-3G",
+      "origin": "output_line",
+      "line": 169,
+      "quote": "Your calculation utilizes the basis: STO-3G"
+    },
+    "approx.ri": {
+      "value": "RIJCOSX",
+      "origin": "output_line",
+      "line": 591,
+      "quote": "RIJ-COSX (HFX calculated with COS-X)).... on"
+    },
+    "grid.angular_max": {
+      "value": "4 (Lebedev-302)",
+      "origin": "output_line",
+      "line": 481,
+      "quote": "AngularGrid ... 4 (Lebedev-302)"
+    },
+    "dispersion": {
+      "value": "none",
+      "origin": "not_found",
+      "searched": "whole file",
+      "note": "no dispersion block printed; keyword line has no dispersion"
+    },
+    "solvation.model": {
+      "value": "none",
+      "origin": "not_found",
+      "searched": "whole file",
+      "note": "no CPCM block and none requested in the input echo; recorded as gas phase on that basis, not by default"
+    },
+    "energy.E_final": {
+      "value": -382.055108617935,
+      "origin": "output_line",
+      "line": 1109,
+      "quote": "FINAL SINGLE POINT ENERGY      -382.055108617935",
+      "unit": "Eh"
+    },
+    "thermo.hessian_method": {
+      "value": "numerical",
+      "origin": "output_line",
+      "line": 1379,
+      "quote": "ORCA NUMERICAL FREQUENCIES"
+    },
+    "stationary_point.lowest_mode_cm": {
+      "value": 36.86,
+      "origin": "output_line",
+      "line": 1533,
+      "quote": "6:      36.86 cm**-1"
+    },
+    "stationary_point.n_imaginary": {
+      "value": 0,
+      "origin": "output_line",
+      "line": 1533,
+      "quote": "6:      36.86 cm**-1"
+    },
+    "thermo.temperature_K": {
+      "value": 298.15,
+      "origin": "output_line",
+      "line": 2343,
+      "quote": "Temperature         ...   298.15 K"
+    },
+    "thermo.pressure_atm": {
+      "value": 1.0,
+      "origin": "output_line",
+      "line": 2344,
+      "quote": "Pressure            ...     1.00 atm"
+    },
+    "thermo.entropy_model": {
+      "value": "QRRHO-Grimme",
+      "origin": "output_line",
+      "line": 2462,
+      "quote": "Vibrational entropy computed according to the QRRHO of S. Grimme"
+    },
+    "thermo.program": {
+      "value": "ORCA",
+      "origin": "output_line",
+      "line": 2517,
+      "quote": "Final Gibbs free energy"
+    },
+    "energy.G": {
+      "value": -381.91180514,
+      "origin": "output_line",
+      "line": 2517,
+      "quote": "Final Gibbs free energy         ...   -381.91180514 Eh",
+      "unit": "Eh"
+    },
+    "energy.G_minus_Eel": {
+      "value": 0.14330348,
+      "origin": "output_line",
+      "line": 2520,
+      "quote": "G-E(el)                           ...      0.14330348 Eh",
+      "unit": "Eh"
+    }
+  }
+}

@@ -43,6 +43,8 @@ def build_synthetic(entry: dict, src: Path, dest: Path) -> None:
             raise SystemExit(f"{entry['name']}: line {args['line']} of {src.name} is not the expected text")
         lines[idx] = args["new"].encode()
         out = b"\n".join(lines)
+    elif recipe == "crlf":
+        out = b"\r\n".join(lines)
     else:
         raise SystemExit(f"unknown recipe {recipe!r}")
     dest.write_bytes(out)

@@ -1,5 +1,5 @@
 """ORCA reader acceptance tests: every hand-read field must be extracted with
-the same value, origin and source line. Red until weeks 3-4."""
+the same value, origin and source line."""
 
 from __future__ import annotations
 
@@ -9,8 +9,6 @@ import pytest
 
 from calcreview import read_orca
 from conftest import golden_files, load_json
-
-pytestmark = pytest.mark.needs_reader
 
 SPECS = [load_json(p) for p in golden_files()]
 FIELD_CASES = [(spec["file"], field, fv) for spec in SPECS for field, fv in spec["fields"].items()]

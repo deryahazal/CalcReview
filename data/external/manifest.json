@@ -11,16 +11,90 @@
     }
   },
   "files": [
-    {"name": "water_hf_solvent_cpcm.log", "source": "cclib_orca60", "kind": "real", "sha256": "0ab19f6bc055ac91235f2703b7d0ef707c9be5e4d56aaa401d152ed09a9821b8", "bytes": 41147},
-    {"name": "water_hf_solvent_cpcm.inp", "source": "cclib_orca60", "kind": "real", "sha256": "8a5ededd5440a1ed13b2d81a68b210dd75f0a2336aa66876546ffaa3b74a2a6e", "bytes": 406},
-    {"name": "water_hf_solvent_cpcm_cosmo.log", "source": "cclib_orca60", "kind": "real", "sha256": "62033cc53bd7c6d6db3b69ebfba03ebec325eb8eb3b74a0f87c153d53d685fa2", "bytes": 41184},
-    {"name": "water_hf_solvent_cpcm_cosmo.inp", "source": "cclib_orca60", "kind": "real", "sha256": "5fe5cf7fdd7d8c8d86d78444a4e7eea113337fa718a7dfa7fe7c6c1f83a81303", "bytes": 407},
-    {"name": "water_hf_solvent_smd.log", "source": "cclib_orca60", "kind": "real", "sha256": "ce7d8362643b3d3bee93b0458dcdc55fabf4b82c22b45311ef346922c2eb30d5", "bytes": 41988},
-    {"name": "water_hf_solvent_smd.inp", "source": "cclib_orca60", "kind": "real", "sha256": "0c969074313da75231eda3351987fe5f0e8766962f4aec6959b6748bafb2e809", "bytes": 387},
-    {"name": "dvb_ir.out", "source": "cclib_orca60", "kind": "real", "sha256": "fe363d324d008cdba083402280ab9a2731665c8a14e1ea37540e7b4c4d996b08", "bytes": 131391},
-    {"name": "dvb_ir.inp", "source": "cclib_orca60", "kind": "real", "sha256": "3a3c1fad4f53d831de8ea10641a6e5b7e662fdc1f3c247597b10533535425d82", "bytes": 1133},
-    {"name": "dvb_raman.out", "source": "cclib_orca60", "kind": "real", "sha256": "3fe60a75fc691c43cbfed85583d505597fc62505adceaefcc910f3f064ba1a04", "bytes": 142698},
-    {"name": "dvb_raman.inp", "source": "cclib_orca60", "kind": "real", "sha256": "78c47211e459b0c137466f75098ae3895aec2d5b29f22fa11d5b7c3bdc34a97d", "bytes": 1160}
+    {
+      "name": "water_hf_solvent_cpcm.log",
+      "source": "cclib_orca60",
+      "kind": "real",
+      "sha256": "0ab19f6bc055ac91235f2703b7d0ef707c9be5e4d56aaa401d152ed09a9821b8",
+      "bytes": 41147
+    },
+    {
+      "name": "water_hf_solvent_cpcm.inp",
+      "source": "cclib_orca60",
+      "kind": "real",
+      "sha256": "8a5ededd5440a1ed13b2d81a68b210dd75f0a2336aa66876546ffaa3b74a2a6e",
+      "bytes": 406
+    },
+    {
+      "name": "water_hf_solvent_cpcm_cosmo.log",
+      "source": "cclib_orca60",
+      "kind": "real",
+      "sha256": "62033cc53bd7c6d6db3b69ebfba03ebec325eb8eb3b74a0f87c153d53d685fa2",
+      "bytes": 41184
+    },
+    {
+      "name": "water_hf_solvent_cpcm_cosmo.inp",
+      "source": "cclib_orca60",
+      "kind": "real",
+      "sha256": "5fe5cf7fdd7d8c8d86d78444a4e7eea113337fa718a7dfa7fe7c6c1f83a81303",
+      "bytes": 407
+    },
+    {
+      "name": "water_hf_solvent_smd.log",
+      "source": "cclib_orca60",
+      "kind": "real",
+      "sha256": "ce7d8362643b3d3bee93b0458dcdc55fabf4b82c22b45311ef346922c2eb30d5",
+      "bytes": 41988
+    },
+    {
+      "name": "water_hf_solvent_smd.inp",
+      "source": "cclib_orca60",
+      "kind": "real",
+      "sha256": "0c969074313da75231eda3351987fe5f0e8766962f4aec6959b6748bafb2e809",
+      "bytes": 387
+    },
+    {
+      "name": "dvb_ir.out",
+      "source": "cclib_orca60",
+      "kind": "real",
+      "sha256": "fe363d324d008cdba083402280ab9a2731665c8a14e1ea37540e7b4c4d996b08",
+      "bytes": 131391
+    },
+    {
+      "name": "dvb_ir.inp",
+      "source": "cclib_orca60",
+      "kind": "real",
+      "sha256": "3a3c1fad4f53d831de8ea10641a6e5b7e662fdc1f3c247597b10533535425d82",
+      "bytes": 1133
+    },
+    {
+      "name": "dvb_raman.out",
+      "source": "cclib_orca60",
+      "kind": "real",
+      "sha256": "3fe60a75fc691c43cbfed85583d505597fc62505adceaefcc910f3f064ba1a04",
+      "bytes": 142698
+    },
+    {
+      "name": "dvb_raman.inp",
+      "source": "cclib_orca60",
+      "kind": "real",
+      "sha256": "78c47211e459b0c137466f75098ae3895aec2d5b29f22fa11d5b7c3bdc34a97d",
+      "bytes": 1160
+    },
+    {
+      "name": "dvb_gopt.out",
+      "source": "cclib_orca60",
+      "kind": "real",
+      "sha256": "3f1722c8807dc5198f978119056cec1e16a02bca80ea0ef21d1d222ea0871c07",
+      "bytes": 460089
+    },
+    {
+      "name": "dvb_dispersion_bp86_d3zero.out",
+      "source": "cclib_orca60",
+      "kind": "real",
+      "sha256": "498ad1529669a18713bdeaebfd89bf0ec92f5fa0c6110fbb9db9476bbd5af1db",
+      "bytes": 189483
+    }
   ],
   "synthetic": [
     {
@@ -28,7 +102,9 @@
       "derived_from": "dvb_ir.out",
       "kind": "synthetic",
       "recipe": "keep_first_lines",
-      "args": {"n": 1949},
+      "args": {
+        "n": 1949
+      },
       "purpose": "Job cut off after the frequency block: no thermochemistry, no normal-termination line.",
       "sha256": "62801e7a7e7ac867d877dadfad381dae60da995c763359baff2e6f554a60fcee"
     },
@@ -44,6 +120,15 @@
       },
       "purpose": "Large imaginary mode in an otherwise unchanged file; the printed thermochemistry is NOT recomputed, so the file is internally inconsistent by construction.",
       "sha256": "bd0380b5d03a3135995d6f9104c52d3deaa3a89c18c342363653879a173cac32"
+    },
+    {
+      "name": "SYN_cpcm_crlf.log",
+      "derived_from": "water_hf_solvent_cpcm.log",
+      "kind": "synthetic",
+      "recipe": "crlf",
+      "args": {},
+      "purpose": "Same content with Windows (CRLF) line endings: every value and line number must be unchanged.",
+      "sha256": "b1d2084ef9ce7f39cd69ec7af6470502bb6e03d0b648f799b4a997ace2cb3a65"
     }
   ]
 }

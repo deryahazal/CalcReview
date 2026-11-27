@@ -1,10 +1,10 @@
 # CalcReview
 
-> **Status: early development.** The decision engine
-> ([docs/decision_rules.md](docs/decision_rules.md)) is implemented and
-> reproduces every golden case on hand-read fingerprints. The ORCA reader is
-> not written yet, so `calcreview audit` does not run end to end; tests that
-> need the reader are red by design.
+> **Status: early development.** The ORCA reader and the decision engine
+> work end to end from Python (`calcreview.audit`) and pass every golden case
+> on real ORCA 6.0.1 files. The HTML/CSV/JSON report and the `calcreview`
+> command line are not written yet. Golden expectations still await review by
+> the project's chemist.
 
 CalcReview builds an auditable comparison table from ORCA outputs. Declare
 which calculations belong together and which energy you want to compare.
@@ -24,7 +24,23 @@ these, measured on real ORCA 6.0.1 files (`py scripts/rival_check.py`):
 | Structure with a −244 cm⁻¹ imaginary mode in a minima ranking | Boltzmann weight 0.295 | no warning unless `--imag` is given |
 
 Also: the latest stable cclib (1.8.1) crashes on all five reference files, and
-AQME 2.0.1, which pins it, cannot read ORCA 6 outputs.
+AQME 2.0.1, which pins it, cannot read ORCA 6 outputs. cclib 1.9rc2 reads them,
+but stores energies in eV with the CODATA 2010 factor; converting back with
+the current CODATA value shifts a −382 Eh energy by 0.044 kJ/mol
+(see `src/calcreview/crosscheck.py`).
+
+## Using it today (Python API)
+
+```python
+from pathlib import Path
+import yaml
+from calcreview import audit, read_orca
+
+study = yaml.safe_load(Path("examples/study.example.yml").read_text())
+files = [Path("data/external") / r["file"] for r in study["records"]]
+result = audit(files, study)                 # decisions, reasons, evidence lines, ΔE, weights
+fingerprint = read_orca(files[0])            # field -> value, origin, line, quote
+```
 
 CalcReview does not recompute thermochemistry. *GoodVibes computes, CalcReview
 audits.* Unlike CENSO, which builds a consistent protocol from the start,
@@ -56,7 +72,9 @@ calcreview audit outputs/ --study study.yml --out review/
 | `tests/golden/files/` | Hand-read expected values with line numbers for each reference file. |
 | `tests/golden/cases/` | Study definitions plus the decisions CalcReview must produce. |
 | `docs/decision_rules.md` | Purpose table, field comparison, requirements, precedence, reference and Boltzmann rules. |
+| `src/calcreview/reader.py` | ORCA text-output reader: one protocol fingerprint per file, every value tied to a line. |
 | `src/calcreview/rules.py` | The decision engine implementing those rules. |
+| `src/calcreview/crosscheck.py` | Compares reader energies with cclib as an independent second source. |
 | `data/series/ethanediol/` | The project's own conformer series (inputs now, outputs after the ORCA run). |
 
 ## Development
@@ -82,14 +100,9 @@ py -m venv .venv
 | `test_golden_data.py` | the test data itself (schemas, quotes, hashes) | green |
 | `test_rules.py`, `test_numeric.py` | each rule in `docs/decision_rules.md` | green |
 | `test_engine_on_golden.py` | the engine on hand-read fingerprints vs. every golden case | green |
-| `test_extraction.py` | the ORCA reader, field by field, vs. `tests/golden/files` | red (`needs_reader`) |
-| `test_golden_decisions.py` | reader + engine end to end | red (`needs_reader`) |
-
-Run only the parts that should be green:
-
-```powershell
-.\.venv\Scripts\python -m pytest -m "not needs_reader"
-```
+| `test_extraction.py` | the ORCA reader, field by field, vs. `tests/golden/files` | green |
+| `test_reader_robustness.py` | files the reader was not written against, CRLF line endings, banner traps, cclib cross-check | green |
+| `test_golden_decisions.py` | reader + engine end to end | green |
 
 Golden expectations are marked `reviewed_by_human: false` until the project's
 chemist has checked them.

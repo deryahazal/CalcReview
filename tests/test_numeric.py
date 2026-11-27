@@ -1,4 +1,4 @@
-"""Numerical contract from the plan (section 6). Red until week 5."""
+"""Numerical contract from the plan (section 6)."""
 
 from __future__ import annotations
 

@@ -1,7 +1,7 @@
 """CalcReview: auditable relative-energy tables from ORCA outputs.
 
-Status: the decision engine (``rules.evaluate``) and the energy helpers are
-implemented; the ORCA reader is not, so ``audit`` still fails end to end.
+Status: reader (``read_orca``), decision engine (``rules.evaluate``) and energy
+helpers work end to end through ``audit``. The report and CLI are not written yet.
 """
 
 from __future__ import annotations

@@ -38,5 +38,5 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = [
-    "golden: acceptance tests against hand-written expected decisions (red until implemented)",
+    "needs_reader: needs the ORCA reader (red until weeks 3-4); deselect with -m \"not needs_reader\"",
 ]

@@ -24,7 +24,7 @@
       "additionalProperties": false,
       "required": ["records"],
       "properties": {
-        "reference_error": {"enum": ["reference_not_eligible", "reference_missing"]},
+        "reference_error": {"enum": ["reference_not_eligible", "no_eligible_record"]},
         "records": {
           "type": "object",
           "additionalProperties": {

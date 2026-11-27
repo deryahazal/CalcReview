@@ -3,11 +3,11 @@
   "id": "hessian_allowed_to_vary",
   "data": "real",
   "status": "mvp",
-  "description": "Positive control with real numbers: the same two files when the study explicitly allows the Hessian method to vary (a method comparison). Both are eligible and the relative Gibbs energy must be computed without rounding first.",
+  "description": "Positive control with real numbers: the same two files when the study explicitly allows the Hessian method to vary. Both are eligible and the relative Gibbs energy must be computed without rounding first. (purpose protocol_review would rank nothing, see decision_rules.md §1.)",
   "study": {
     "schema_version": "0.1",
     "series": "dvb-hessian-method-comparison",
-    "purpose": "protocol_review",
+    "purpose": "conformer_ranking",
     "target": "G",
     "reference": "ir",
     "records": [

@@ -1,8 +1,10 @@
 # CalcReview
 
-> **Status: week 1 scaffold.** Test data, schemas and the rival comparison are in
-> place; the audit pipeline itself is not implemented yet. The acceptance tests
-> are red by design.
+> **Status: early development.** The decision engine
+> ([docs/decision_rules.md](docs/decision_rules.md)) is implemented and
+> reproduces every golden case on hand-read fingerprints. The ORCA reader is
+> not written yet, so `calcreview audit` does not run end to end; tests that
+> need the reader are red by design.
 
 CalcReview builds an auditable comparison table from ORCA outputs. Declare
 which calculations belong together and which energy you want to compare.
@@ -53,6 +55,8 @@ calcreview audit outputs/ --study study.yml --out review/
 | `scripts/make_series_inputs.py` | Generates ORCA inputs for the ethanediol conformer series. |
 | `tests/golden/files/` | Hand-read expected values with line numbers for each reference file. |
 | `tests/golden/cases/` | Study definitions plus the decisions CalcReview must produce. |
+| `docs/decision_rules.md` | Purpose table, field comparison, requirements, precedence, reference and Boltzmann rules. |
+| `src/calcreview/rules.py` | The decision engine implementing those rules. |
 | `data/series/ethanediol/` | The project's own conformer series (inputs now, outputs after the ORCA run). |
 
 ## Development
@@ -73,9 +77,19 @@ py -m venv .venv
 .\.venv\Scripts\python -m pytest
 ```
 
-`tests/test_golden_data.py` checks the test data itself and must stay green.
-`tests/test_golden_decisions.py` and `tests/test_numeric.py` are the acceptance
-tests and turn green as the pipeline is built.
+| Test file | What it checks | State |
+|---|---|---|
+| `test_golden_data.py` | the test data itself (schemas, quotes, hashes) | green |
+| `test_rules.py`, `test_numeric.py` | each rule in `docs/decision_rules.md` | green |
+| `test_engine_on_golden.py` | the engine on hand-read fingerprints vs. every golden case | green |
+| `test_extraction.py` | the ORCA reader, field by field, vs. `tests/golden/files` | red (`needs_reader`) |
+| `test_golden_decisions.py` | reader + engine end to end | red (`needs_reader`) |
+
+Run only the parts that should be green:
+
+```powershell
+.\.venv\Scripts\python -m pytest -m "not needs_reader"
+```
 
 Golden expectations are marked `reviewed_by_human: false` until the project's
 chemist has checked them.

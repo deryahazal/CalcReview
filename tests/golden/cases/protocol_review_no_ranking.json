@@ -1,0 +1,27 @@
+{
+  "schema_version": "0.1",
+  "id": "protocol_review_no_ranking",
+  "data": "real",
+  "status": "mvp",
+  "description": "purpose protocol_review shows settings side by side and ranks nothing: every record is not_applicable, with no relative energy and no Boltzmann weight, even though the files are valid (decision_rules.md §1).",
+  "study": {
+    "schema_version": "0.1",
+    "series": "water-hf-protocol-review",
+    "purpose": "protocol_review",
+    "target": "E",
+    "reference": "cpcm",
+    "records": [
+      {"id": "cpcm", "file": "water_hf_solvent_cpcm.log"},
+      {"id": "cosmo", "file": "water_hf_solvent_cpcm_cosmo.log"},
+      {"id": "smd", "file": "water_hf_solvent_smd.log"}
+    ]
+  },
+  "expected": {
+    "records": {
+      "cpcm": {"decision": "not_applicable", "reason_fields": [], "relative_energy_kj_mol": null, "boltzmann_weight": null},
+      "cosmo": {"decision": "not_applicable", "reason_fields": [], "relative_energy_kj_mol": null, "boltzmann_weight": null},
+      "smd": {"decision": "not_applicable", "reason_fields": [], "relative_energy_kj_mol": null, "boltzmann_weight": null}
+    }
+  },
+  "reviewed_by_human": false
+}

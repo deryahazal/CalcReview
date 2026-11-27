@@ -1,38 +1,45 @@
 """CalcReview: auditable relative-energy tables from ORCA outputs.
 
-Status: week 1 scaffold. The public functions below define the interface the
-golden acceptance tests are written against; they are not implemented yet.
+Status: the decision engine (``rules.evaluate``) and the energy helpers are
+implemented; the ORCA reader is not, so ``audit`` still fails end to end.
 """
 
 from __future__ import annotations
 
+import hashlib
 from pathlib import Path
 from typing import Any
 
-__version__ = "0.0.1"
+from .energies import KJ_PER_MOL_PER_HARTREE, boltzmann_weights, relative_energies
+from .reader import read_orca
+from .rules import evaluate
 
-KJ_PER_MOL_PER_HARTREE = 2625.499639  # CODATA 2018 hartree energy x Avogadro constant
+__version__ = "0.0.1"
 
 DECISIONS = ("eligible", "mismatch", "insufficient_evidence", "not_applicable")
 
-
-def relative_energies(values_hartree: dict[str, float | None], reference: str) -> dict[str, float | None]:
-    """Return relative energies in kJ/mol with respect to ``reference``.
-
-    Records whose value is ``None`` stay ``None``; nothing is filled from
-    another energy type. Rounding is left to the report layer.
-    """
-    raise NotImplementedError("relative_energies: planned for week 5")
+__all__ = [
+    "DECISIONS", "KJ_PER_MOL_PER_HARTREE", "audit", "boltzmann_weights", "evaluate",
+    "read_orca", "relative_energies",
+]
 
 
 def audit(files: list[Path], study: dict[str, Any]) -> dict[str, Any]:
     """Audit ORCA outputs against a study definition.
 
-    Returns a mapping with one entry per record id::
+    ``files`` are given in the order of ``study["records"]``. Returns::
 
         {"records": {"<id>": {"decision": "eligible" | "mismatch" | ...,
                               "reason_fields": [...],
                               "relative_energy_kj_mol": float | None,
-                              "boltzmann_weight": float | None}}}
+                              "boltzmann_weight": float | None,
+                              "evidence": [{"file", "line", ...}]}},
+         "reference": "<id>" | None,
+         "reference_error": ...  # only when set}
     """
-    raise NotImplementedError("audit: planned for weeks 3-5")
+    ids = [r["id"] for r in study["records"]]
+    if len(ids) != len(files):
+        raise ValueError("one file per study record is required")
+    fingerprints = {rid: read_orca(Path(f)) for rid, f in zip(ids, files)}
+    hashes = {rid: hashlib.sha256(Path(f).read_bytes()).hexdigest() for rid, f in zip(ids, files)}
+    return evaluate(fingerprints, study, hashes)

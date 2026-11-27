@@ -52,7 +52,9 @@ def test_golden_case_is_well_formed(case_path):
     assert set(case["expected"]["records"]) == set(ids), "every record needs an expected decision"
     assert {r["file"] for r in case["study"]["records"]} <= KNOWN_FILES
     ref = case["study"]["reference"]
-    if ref != "lowest_eligible" and "reference_error" not in case["expected"]:
+    if case["study"]["purpose"] == "protocol_review":
+        assert all(r["decision"] == "not_applicable" for r in case["expected"]["records"].values())
+    elif ref != "lowest_eligible" and "reference_error" not in case["expected"]:
         assert case["expected"]["records"][ref]["decision"] == "eligible"
         assert case["expected"]["records"][ref]["relative_energy_kj_mol"] == 0.0
     for rec in case["expected"]["records"].values():

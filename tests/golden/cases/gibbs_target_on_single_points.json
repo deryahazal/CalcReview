@@ -3,7 +3,7 @@
   "id": "gibbs_target_on_single_points",
   "data": "real",
   "status": "mvp",
-  "description": "Target G on single-point files: no record has a Gibbs energy, so no cell is filled from E and the report asks for an eligible reference.",
+  "description": "Target G on single-point files: no record has a Gibbs energy or frequencies, so no cell is filled from E and the report asks for an eligible reference. The same file listed under a second id is a duplicate (decision_rules.md §4) and is never counted twice.",
   "study": {
     "schema_version": "0.1",
     "series": "water-hf-gibbs-requested",
@@ -18,8 +18,18 @@
   "expected": {
     "reference_error": "reference_not_eligible",
     "records": {
-      "cpcm": {"decision": "insufficient_evidence", "reason_fields": ["energy.G"], "relative_energy_kj_mol": null},
-      "cpcm_again": {"decision": "insufficient_evidence", "reason_fields": ["energy.G"], "relative_energy_kj_mol": null}
+      "cpcm": {
+        "decision": "insufficient_evidence",
+        "reason_fields": ["energy.G", "stationary_point.n_imaginary"],
+        "relative_energy_kj_mol": null,
+        "boltzmann_weight": null
+      },
+      "cpcm_again": {
+        "decision": "not_applicable",
+        "reason_fields": ["record.duplicate"],
+        "relative_energy_kj_mol": null,
+        "boltzmann_weight": null
+      }
     }
   },
   "reviewed_by_human": false

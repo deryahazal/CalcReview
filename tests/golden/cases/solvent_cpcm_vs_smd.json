@@ -3,13 +3,14 @@
   "id": "solvent_cpcm_vs_smd",
   "data": "real",
   "status": "mvp",
-  "description": "Custom CPCM vs SMD(toluene) with the same epsilon. Final energies agree to 4 decimals (0.016 kJ/mol) but the protocols differ.",
+  "description": "Custom CPCM vs SMD(toluene) with the same epsilon. Final energies agree to 4 decimals (0.016 kJ/mol) but the protocols differ. All records are single points on one fixed geometry, so the study sets minimum_required to false.",
   "measured_gap": {"tool": "GoodVibes 4.4.0 --check", "result": "caught"},
   "study": {
     "schema_version": "0.1",
     "series": "water-hf-cpcm-vs-smd",
     "purpose": "conformer_ranking",
     "target": "E",
+    "minimum_required": false,
     "reference": "cpcm",
     "records": [
       {"id": "cpcm", "file": "water_hf_solvent_cpcm.log"},

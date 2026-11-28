@@ -3,13 +3,14 @@
   "id": "solvent_cpcm_vs_cosmo",
   "data": "real",
   "status": "mvp",
-  "description": "Same input line and same epsilon (2.3741), different dielectric function (fepstype CPCM vs COSMO). Ranking them together hides a 1.56 kJ/mol shift.",
+  "description": "Same input line and same epsilon (2.3741), different dielectric function (fepstype CPCM vs COSMO). Ranking them together hides a 1.56 kJ/mol shift. All records are single points on one fixed geometry, so the study sets minimum_required to false.",
   "measured_gap": {"tool": "GoodVibes 4.4.0 --check", "result": "missed", "note": "reports 'Using CPCM,CUSTOM in all calculations'"},
   "study": {
     "schema_version": "0.1",
     "series": "water-hf-cpcm-vs-cosmo",
     "purpose": "conformer_ranking",
     "target": "E",
+    "minimum_required": false,
     "reference": "cpcm",
     "records": [
       {"id": "cpcm", "file": "water_hf_solvent_cpcm.log"},

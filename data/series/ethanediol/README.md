@@ -47,18 +47,33 @@ Get-ChildItem ..\inputs\*.inp | Where-Object { $_.BaseName -ne "A" } | ForEach-O
 Adjust the ORCA path and `nprocs` in the inputs to your machine. Expected cost:
 a few minutes per job on a laptop; `B_numfreq` is the slowest.
 
-`runs/` is git-ignored. After the run, copy the `*.out` and `*.property.json`
-files you want to keep into `outputs/`, then fill in the relative energies in
-`answer_key.json` and set `reviewed_by_human` to `true` once checked.
+`runs/` is git-ignored. `tests/test_series.py` runs the cases in
+`answer_key.json` whenever `outputs/A.out` or `runs/A.out` exists. Copy the
+`*.out` and `*.property.json` files into `outputs/` only once the licence
+question below is settled.
 
-## To confirm on the first run
+## First run (ORCA 6.1.1, 28 November 2026)
 
-- `JSONPropFile true` in `%output` is taken from the ORCA 6.1 manual; check
-  that the `.property.json` file is written.
-- What ORCA does after the non-converged optimisation in `A_maxiter2`
-  (whether the frequency step still runs, and whether the job ends with
-  "ORCA TERMINATED NORMALLY").
-- Which grid lines change with `DefGrid1`, and what `NoCOSX` turns the RI
-  setting into for B3LYP.
-- Whether any two of A–D optimise to the same minimum.
-- Whether ORCA 6.1's academic licence allows committing the output files.
+All ten jobs ended with `ORCA TERMINATED NORMALLY` (UTF-8, CRLF).
+
+- `JSONPropFile true` works: every job wrote `<name>.property.json`
+  (top-level keys `Calculation_Info`, `Calculation_Status`,
+  `Calculation_Timings`, `Geometries`).
+- `A_maxiter2`: ORCA prints "The optimization did not converge but reached
+  the maximum number of optimization cycles", skips the requested frequency
+  step and **still ends with `ORCA TERMINATED NORMALLY`**. Only the
+  optimisation check catches it.
+- `DefGrid1`: `AngularGrid` 4 (Lebedev-302) -> 3 (Lebedev-194), `IntAcc`
+  4.388 -> 4.159, grid points 43779 -> 21816.
+- `NoCOSX`: the RI setting goes from RIJCOSX to RIJ; the
+  "RIJ-COSX ... on" line disappears.
+- D3BJ is printed as "USING Becke-Johnson damping".
+- A–D are four distinct minima (optimised O-C-C-O 58.3°, 53.5°, −63.1°,
+  177.7°). B, not the MMFF minimum A, has the lowest G.
+- Effect of each deviation on G: NumFreq +0.031, methanol +0.625, NoCOSX
+  +0.015, DefGrid1 +0.337 kJ/mol. The single point `D_sp` lies 4.75 kJ/mol
+  above optimised D in E, which led to the minimum-evidence rule for target E
+  (`docs/decision_rules.md` §3).
+
+Still open: whether ORCA 6.1's academic licence allows committing the output
+files.

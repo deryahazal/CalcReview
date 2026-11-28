@@ -104,8 +104,15 @@ def check_requirements(fp: Fingerprint, target: str, minimum_required: bool = Tr
     energy_field = TARGET_ENERGY_FIELD[target]
     if not _present(fp.get(energy_field)):
         failures[energy_field] = INSUFFICIENT
-    if target == "G" and minimum_required:
-        must_be("stationary_point.n_imaginary", 0)
+    if minimum_required:
+        nimag = fp.get("stationary_point.n_imaginary")
+        if target == "G" or _present(nimag):
+            # G needs a frequency calculation anyway; for E a printed one must also show a minimum.
+            must_be("stationary_point.n_imaginary", 0)
+        elif not (_present(opt) and _same(opt["value"], "converged")):
+            # E without frequencies: only a converged optimisation in the same file shows that the
+            # geometry is a stationary point. A single point on an unknown geometry does not.
+            failures.setdefault("geometry.optimization", INSUFFICIENT)
     return failures
 
 

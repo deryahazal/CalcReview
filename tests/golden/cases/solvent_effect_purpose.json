@@ -3,12 +3,13 @@
   "id": "solvent_effect_purpose",
   "data": "real",
   "status": "mvp",
-  "description": "Same three water files as the two mismatch cases, but the study's purpose is the solvent effect itself. Solvation fields are allowed to vary, so every record is eligible. Same files, different question, different correct decision.",
+  "description": "Same three water files as the two mismatch cases, but the study's purpose is the solvent effect itself. Solvation fields are allowed to vary, so every record is eligible. Same files, different question, different correct decision. All records are single points on one fixed geometry, so the study sets minimum_required to false.",
   "study": {
     "schema_version": "0.1",
     "series": "water-hf-solvent-effect",
     "purpose": "solvent_effect",
     "target": "E",
+    "minimum_required": false,
     "reference": "cpcm",
     "records": [
       {"id": "cpcm", "file": "water_hf_solvent_cpcm.log"},

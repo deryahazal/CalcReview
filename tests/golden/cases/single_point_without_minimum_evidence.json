@@ -1,0 +1,29 @@
+{
+  "schema_version": "0.1",
+  "id": "single_point_without_minimum_evidence",
+  "data": "real",
+  "status": "mvp",
+  "description": "A single point ranked by E in a conformer study. Its output cannot show that the geometry is a minimum (no optimisation, no frequencies), so with the default minimum_required it is insufficient evidence and nothing is ranked. The same file is eligible in solvent_cpcm_vs_cosmo, where the study sets minimum_required to false. Found on the ethanediol series: a single point on the unoptimised start geometry of conformer D was ranked 4.75 kJ/mol too high.",
+  "study": {
+    "schema_version": "0.1",
+    "series": "water-hf-single-point",
+    "purpose": "conformer_ranking",
+    "target": "E",
+    "reference": "lowest_eligible",
+    "records": [
+      {"id": "cpcm", "file": "water_hf_solvent_cpcm.log"}
+    ]
+  },
+  "expected": {
+    "reference_error": "no_eligible_record",
+    "records": {
+      "cpcm": {
+        "decision": "insufficient_evidence",
+        "reason_fields": ["geometry.optimization"],
+        "relative_energy_kj_mol": null,
+        "boltzmann_weight": null
+      }
+    }
+  },
+  "reviewed_by_human": false
+}

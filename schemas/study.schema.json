@@ -56,7 +56,7 @@
     "minimum_required": {
       "type": "boolean",
       "default": true,
-      "description": "Require evidence of a true minimum (no significant imaginary mode) for every ranked record."
+      "description": "Require each ranked record to show in its own file that it is a minimum: no imaginary mode (target G, or E when frequencies are printed), or a converged optimisation (target E without frequencies). Set false to compare single points on a fixed geometry."
     },
     "decimals": {"type": "integer", "minimum": 0, "maximum": 6, "default": 2}
   },

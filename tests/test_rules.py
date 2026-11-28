@@ -104,11 +104,36 @@ def test_missing_g_is_not_filled_from_e():
     assert check_requirements(fp, "E") == {}
 
 
-def test_imaginary_mode_only_matters_for_minima_and_g():
+def test_imaginary_mode_excludes_unless_minimum_not_required():
     fp = good_fp(**{"stationary_point.n_imaginary": V(1)})
     assert check_requirements(fp, "G") == {"stationary_point.n_imaginary": MISMATCH}
+    assert check_requirements(fp, "E") == {"stationary_point.n_imaginary": MISMATCH}
     assert check_requirements(fp, "G", minimum_required=False) == {}
-    assert check_requirements(fp, "E") == {}
+    assert check_requirements(fp, "E", minimum_required=False) == {}
+
+
+def single_point(**overrides):
+    fp = good_fp(**{"geometry.optimization": {"value": "not_requested", "origin": "version_default"}})
+    del fp["stationary_point.n_imaginary"], fp["energy.G"]
+    fp.update(overrides)
+    return fp
+
+
+def test_single_point_has_no_minimum_evidence_for_e():
+    # ethanediol D_sp: SP on the unoptimised start geometry would otherwise rank 4.75 kJ/mol too high
+    assert check_requirements(single_point(), "E") == {"geometry.optimization": INSUFFICIENT}
+    assert check_requirements(single_point(), "E", minimum_required=False) == {}
+
+
+def test_e_minimum_evidence_from_optimisation_or_frequencies():
+    assert check_requirements(single_point(**{"geometry.optimization": V("converged")}), "E") == {}
+    # Freq job on an optimised geometry: no optimisation in the file, but zero imaginary modes
+    assert check_requirements(single_point(**{"stationary_point.n_imaginary": V(0)}), "E") == {}
+
+
+def test_unconverged_optimisation_stays_mismatch_with_minimum_check():
+    fp = single_point(**{"geometry.optimization": V("not_converged")})
+    assert check_requirements(fp, "E") == {"geometry.optimization": MISMATCH}
 
 
 # §4 ---------------------------------------------------------------------------

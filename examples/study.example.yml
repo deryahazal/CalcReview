@@ -1,10 +1,13 @@
 # Rank two water single points as if they were "the same protocol".
 # CalcReview should exclude the COSMO record: same epsilon and same input line,
 # but a different dielectric function (1.56 kJ/mol shift).
+# Both files are single points on the same geometry, so the study declares that
+# no minimum is required; otherwise both would be insufficient evidence.
 schema_version: "0.1"
 series: water-hf-solvent-demo
 purpose: conformer_ranking
 target: E
+minimum_required: false
 reference: cpcm
 records:
   - id: cpcm

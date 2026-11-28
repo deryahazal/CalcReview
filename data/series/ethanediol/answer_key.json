@@ -1,20 +1,390 @@
 {
   "schema_version": "0.1",
   "series": "ethanediol",
-  "status": "pending_run",
+  "status": "run",
+  "orca_version": "6.1.1",
+  "run_date": "2026-11-28",
   "reviewed_by_human": false,
-  "study": "target G, purpose conformer_ranking, reference protocol = B3LYP D3BJ def2-SVP TightSCF Opt Freq CPCM(water)",
-  "note": "Decisions for A-D assume the ORCA run finishes normally, the optimisation converges and no imaginary mode remains. Those conditions are checked against the real outputs after the run; if a conformer collapses into another one, the duplicate is recorded instead. Relative energies are filled in only after the run.",
-  "records": {
-    "A": {"expected": "eligible", "condition": "converged minimum"},
-    "B": {"expected": "eligible", "condition": "converged minimum"},
-    "C": {"expected": "eligible", "condition": "converged minimum"},
-    "D": {"expected": "eligible", "condition": "converged minimum"},
-    "B_numfreq": {"expected": "mismatch", "reason_fields": ["thermo.hessian_method"]},
-    "C_methanol": {"expected": "mismatch", "reason_fields": ["solvation.solvent", "solvation.epsilon", "solvation.refrac"]},
-    "C_nocosx": {"expected": "mismatch", "reason_fields": ["approx.ri"]},
-    "D_defgrid1": {"expected": "mismatch", "reason_fields": ["grid.angular_max"], "condition": "exact grid fields to be confirmed from the output"},
-    "D_sp": {"expected": "insufficient_evidence", "reason_fields": ["energy.G", "geometry.optimization"]},
-    "A_maxiter2": {"expected": "mismatch", "reason_fields": ["geometry.optimization"], "condition": "whether ORCA still runs the frequency step after a non-converged optimisation is to be recorded from the output"}
-  }
+  "tolerance_kj_mol": 0.001,
+  "note": "Decisions and reason fields were written by hand from the deviation each record carries and checked against the raw outputs. Energies are the reader's values (cclib agrees on every file); relative energies and Boltzmann weights were recomputed independently of the engine and rounded to 4 decimals. tests/test_series.py runs these cases when the outputs are present in outputs/ or runs/.",
+  "observations": {
+    "A_maxiter2": "ORCA 6.1.1 prints 'The optimization did not converge but reached the maximum number of optimization cycles', skips the requested frequency step, and still ends with ORCA TERMINATED NORMALLY.",
+    "minima": "A-D are four distinct minima (optimised O-C-C-O 58.3, 53.5, -63.1, 177.7 deg); none collapsed into another.",
+    "effect_sizes_kj_mol": {
+      "B_numfreq_vs_B_dG": 0.0307,
+      "C_methanol_vs_C_dG": 0.6248,
+      "C_nocosx_vs_C_dG": 0.0145,
+      "D_defgrid1_vs_D_dG": 0.3371,
+      "D_sp_vs_D_dE": 4.7546
+    }
+  },
+  "cases": [
+    {
+      "id": "all_records_target_g",
+      "description": "All ten records against conformer A as named reference, target G. Each deliberate deviation is excluded for exactly the field it changes; the single point and the non-converged optimisation have no G.",
+      "study": {
+        "schema_version": "0.1",
+        "series": "ethanediol",
+        "purpose": "conformer_ranking",
+        "thermo": {
+          "temperature_K": 298.15,
+          "standard_state": "1atm"
+        },
+        "target": "G",
+        "reference": "A",
+        "records": [
+          {
+            "id": "A",
+            "file": "A.out"
+          },
+          {
+            "id": "B",
+            "file": "B.out"
+          },
+          {
+            "id": "C",
+            "file": "C.out"
+          },
+          {
+            "id": "D",
+            "file": "D.out"
+          },
+          {
+            "id": "B_numfreq",
+            "file": "B_numfreq.out"
+          },
+          {
+            "id": "C_methanol",
+            "file": "C_methanol.out"
+          },
+          {
+            "id": "C_nocosx",
+            "file": "C_nocosx.out"
+          },
+          {
+            "id": "D_defgrid1",
+            "file": "D_defgrid1.out"
+          },
+          {
+            "id": "D_sp",
+            "file": "D_sp.out"
+          },
+          {
+            "id": "A_maxiter2",
+            "file": "A_maxiter2.out"
+          }
+        ]
+      },
+      "expected": {
+        "records": {
+          "A": {
+            "decision": "eligible",
+            "reason_fields": [],
+            "relative_energy_kj_mol": 0.0,
+            "boltzmann_weight": 0.3167
+          },
+          "B": {
+            "decision": "eligible",
+            "reason_fields": [],
+            "relative_energy_kj_mol": -0.9728,
+            "boltzmann_weight": 0.4688
+          },
+          "C": {
+            "decision": "eligible",
+            "reason_fields": [],
+            "relative_energy_kj_mol": 1.1869,
+            "boltzmann_weight": 0.1962
+          },
+          "D": {
+            "decision": "eligible",
+            "reason_fields": [],
+            "relative_energy_kj_mol": 7.0629,
+            "boltzmann_weight": 0.0183
+          },
+          "B_numfreq": {
+            "decision": "mismatch",
+            "reason_fields": [
+              "thermo.hessian_method"
+            ],
+            "relative_energy_kj_mol": null,
+            "boltzmann_weight": null
+          },
+          "C_methanol": {
+            "decision": "mismatch",
+            "reason_fields": [
+              "solvation.epsilon",
+              "solvation.refrac",
+              "solvation.solvent"
+            ],
+            "relative_energy_kj_mol": null,
+            "boltzmann_weight": null
+          },
+          "C_nocosx": {
+            "decision": "mismatch",
+            "reason_fields": [
+              "approx.ri"
+            ],
+            "relative_energy_kj_mol": null,
+            "boltzmann_weight": null
+          },
+          "D_defgrid1": {
+            "decision": "mismatch",
+            "reason_fields": [
+              "grid.angular_max"
+            ],
+            "relative_energy_kj_mol": null,
+            "boltzmann_weight": null
+          },
+          "D_sp": {
+            "decision": "insufficient_evidence",
+            "reason_fields": [
+              "energy.G",
+              "stationary_point.n_imaginary",
+              "thermo.entropy_model",
+              "thermo.hessian_method",
+              "thermo.pressure_atm",
+              "thermo.program",
+              "thermo.temperature_K"
+            ],
+            "relative_energy_kj_mol": null,
+            "boltzmann_weight": null
+          },
+          "A_maxiter2": {
+            "decision": "mismatch",
+            "reason_fields": [
+              "energy.G",
+              "geometry.optimization",
+              "stationary_point.n_imaginary",
+              "thermo.entropy_model",
+              "thermo.hessian_method",
+              "thermo.pressure_atm",
+              "thermo.program",
+              "thermo.temperature_K"
+            ],
+            "relative_energy_kj_mol": null,
+            "boltzmann_weight": null
+          }
+        }
+      }
+    },
+    {
+      "id": "conformers_lowest_g",
+      "description": "The four conformers alone, lowest G as reference. B, not the MMFF minimum A, is the lowest.",
+      "study": {
+        "schema_version": "0.1",
+        "series": "ethanediol",
+        "purpose": "conformer_ranking",
+        "thermo": {
+          "temperature_K": 298.15,
+          "standard_state": "1atm"
+        },
+        "target": "G",
+        "reference": "lowest_eligible",
+        "records": [
+          {
+            "id": "A",
+            "file": "A.out"
+          },
+          {
+            "id": "B",
+            "file": "B.out"
+          },
+          {
+            "id": "C",
+            "file": "C.out"
+          },
+          {
+            "id": "D",
+            "file": "D.out"
+          }
+        ]
+      },
+      "expected": {
+        "records": {
+          "A": {
+            "decision": "eligible",
+            "reason_fields": [],
+            "relative_energy_kj_mol": 0.9728,
+            "boltzmann_weight": 0.3167
+          },
+          "B": {
+            "decision": "eligible",
+            "reason_fields": [],
+            "relative_energy_kj_mol": 0.0,
+            "boltzmann_weight": 0.4688
+          },
+          "C": {
+            "decision": "eligible",
+            "reason_fields": [],
+            "relative_energy_kj_mol": 2.1597,
+            "boltzmann_weight": 0.1962
+          },
+          "D": {
+            "decision": "eligible",
+            "reason_fields": [],
+            "relative_energy_kj_mol": 8.0357,
+            "boltzmann_weight": 0.0183
+          }
+        }
+      }
+    },
+    {
+      "id": "single_point_in_e_ranking",
+      "description": "Target E with the single point D_sp and the non-converged optimisation added. D_sp has an energy and terminated normally, but its geometry is the unoptimised start structure (+4.75 kJ/mol against optimised D). Without evidence of a minimum it must not be ranked.",
+      "study": {
+        "schema_version": "0.1",
+        "series": "ethanediol",
+        "purpose": "conformer_ranking",
+        "thermo": {
+          "temperature_K": 298.15,
+          "standard_state": "1atm"
+        },
+        "target": "E",
+        "reference": "lowest_eligible",
+        "records": [
+          {
+            "id": "A",
+            "file": "A.out"
+          },
+          {
+            "id": "B",
+            "file": "B.out"
+          },
+          {
+            "id": "C",
+            "file": "C.out"
+          },
+          {
+            "id": "D",
+            "file": "D.out"
+          },
+          {
+            "id": "D_sp",
+            "file": "D_sp.out"
+          },
+          {
+            "id": "A_maxiter2",
+            "file": "A_maxiter2.out"
+          }
+        ]
+      },
+      "expected": {
+        "records": {
+          "A": {
+            "decision": "eligible",
+            "reason_fields": [],
+            "relative_energy_kj_mol": 2.4921,
+            "boltzmann_weight": 0.2419
+          },
+          "B": {
+            "decision": "eligible",
+            "reason_fields": [],
+            "relative_energy_kj_mol": 0.0,
+            "boltzmann_weight": 0.661
+          },
+          "C": {
+            "decision": "eligible",
+            "reason_fields": [],
+            "relative_energy_kj_mol": 4.9569,
+            "boltzmann_weight": 0.0895
+          },
+          "D": {
+            "decision": "eligible",
+            "reason_fields": [],
+            "relative_energy_kj_mol": 11.0371,
+            "boltzmann_weight": 0.0077
+          },
+          "D_sp": {
+            "decision": "insufficient_evidence",
+            "reason_fields": [
+              "geometry.optimization"
+            ],
+            "relative_energy_kj_mol": null,
+            "boltzmann_weight": null
+          },
+          "A_maxiter2": {
+            "decision": "mismatch",
+            "reason_fields": [
+              "geometry.optimization"
+            ],
+            "relative_energy_kj_mol": null,
+            "boltzmann_weight": null
+          }
+        }
+      }
+    },
+    {
+      "id": "demo_study_yml",
+      "description": "The 60-second demo (study.yml): C is the methanol run, D the single point.",
+      "study": {
+        "schema_version": "0.1",
+        "series": "ethanediol-conformers-demo",
+        "purpose": "conformer_ranking",
+        "target": "G",
+        "reference": "lowest_eligible",
+        "records": [
+          {
+            "id": "A",
+            "file": "A.out"
+          },
+          {
+            "id": "B",
+            "file": "B.out"
+          },
+          {
+            "id": "C",
+            "file": "C_methanol.out"
+          },
+          {
+            "id": "D",
+            "file": "D_sp.out"
+          }
+        ],
+        "thermo": {
+          "temperature_K": 298.15,
+          "standard_state": "1atm"
+        }
+      },
+      "expected": {
+        "records": {
+          "A": {
+            "decision": "eligible",
+            "reason_fields": [],
+            "relative_energy_kj_mol": 0.9728,
+            "boltzmann_weight": 0.4031
+          },
+          "B": {
+            "decision": "eligible",
+            "reason_fields": [],
+            "relative_energy_kj_mol": 0.0,
+            "boltzmann_weight": 0.5969
+          },
+          "C": {
+            "decision": "mismatch",
+            "reason_fields": [
+              "solvation.epsilon",
+              "solvation.refrac",
+              "solvation.solvent"
+            ],
+            "relative_energy_kj_mol": null,
+            "boltzmann_weight": null
+          },
+          "D": {
+            "decision": "insufficient_evidence",
+            "reason_fields": [
+              "energy.G",
+              "stationary_point.n_imaginary",
+              "thermo.entropy_model",
+              "thermo.hessian_method",
+              "thermo.pressure_atm",
+              "thermo.program",
+              "thermo.temperature_K"
+            ],
+            "relative_energy_kj_mol": null,
+            "boltzmann_weight": null
+          }
+        }
+      }
+    }
+  ]
 }

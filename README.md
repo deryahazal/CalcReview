@@ -103,6 +103,7 @@ py -m venv .venv
 | `test_extraction.py` | the ORCA reader, field by field, vs. `tests/golden/files` | green |
 | `test_reader_robustness.py` | files the reader was not written against, CRLF line endings, banner traps, cclib cross-check | green |
 | `test_golden_decisions.py` | reader + engine end to end | green |
+| `test_series.py` | the ethanediol answer key on real ORCA 6.1.1 runs (skipped without local outputs) | green |
 
 Golden expectations are marked `reviewed_by_human: false` until the project's
 chemist has checked them.

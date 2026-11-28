@@ -56,7 +56,25 @@ These are checked on every record, independent of the reference.
 | `geometry.optimization` is not `not_converged` | E, G | mismatch | — (not required) |
 | `energy.E_final` present | E | — | insufficient evidence |
 | `energy.G` present | G | — | insufficient evidence |
-| `stationary_point.n_imaginary` is 0 | G, when `minimum_required` (default true) | mismatch | insufficient evidence |
+| `stationary_point.n_imaginary` is 0 | G; E when frequencies are printed; both only when `minimum_required` (default true) | mismatch | insufficient evidence (G) |
+| `geometry.optimization` is `converged` | E without printed frequencies, when `minimum_required` | — | insufficient evidence |
+
+**Evidence of a minimum.** With `minimum_required` (the default), every ranked
+record must show in its own file that its geometry is a minimum:
+
+- target G: a frequency calculation with no imaginary mode. A `Freq` job on a
+  geometry optimised in an earlier job qualifies.
+- target E: a frequency calculation with no imaginary mode, or, if the file
+  prints no frequencies, a converged optimisation. A single point carries
+  neither, because its output cannot show where the geometry came from. In the
+  ethanediol series, a single point on the unoptimised start geometry of
+  conformer D would otherwise be ranked 4.75 kJ/mol too high.
+
+A study that compares single points on a fixed geometry on purpose (for
+example solvation energies of one structure) sets `minimum_required: false`.
+Known gap: a `Freq` job on a non-stationary geometry can show no imaginary
+mode; linking a record to the optimisation that produced its geometry
+(`geometry_from`) is planned for v1.
 
 An explicit failure (the output shows the condition is not met) is a
 **mismatch**. Missing information is **insufficient evidence**. The output

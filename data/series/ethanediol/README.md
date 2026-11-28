@@ -22,17 +22,26 @@ py -m pip install -e ".[series]"
 py scripts/make_series_inputs.py
 ```
 
-## Running the series (ORCA 6.1, done by the user)
+## Running the series (ORCA 6.1.1, done by the user)
 
 ORCA is free for academic use after registration at the ORCA forum. Parallel
-runs need the full path to the `orca` executable. From this folder:
+runs need the full path to the `orca` executable and MS-MPI on Windows.
+
+Redirect the output through `cmd /c`, not PowerShell's `>`: Windows
+PowerShell 5.1 writes redirected text as UTF-16, which the reader does not
+decode. `cmd` keeps the bytes ORCA writes.
+
+Start with one job to check the timing and that `A.property.json` appears.
+From this folder:
 
 ```powershell
-New-Item -ItemType Directory -Force runs
+New-Item -ItemType Directory -Force runs | Out-Null; Copy-Item inputs\A.inp runs\; Set-Location runs; cmd /c "C:\ORCA_6.1.1\orca.exe A.inp > A.out"
 ```
 
+Then the other nine, still inside `runs`:
+
 ```powershell
-Get-ChildItem inputs\*.inp | ForEach-Object { Copy-Item $_ runs\; Push-Location runs; & "C:\ORCA_6.1\orca.exe" $_.Name > ($_.BaseName + ".out"); Pop-Location }
+Get-ChildItem ..\inputs\*.inp | Where-Object { $_.BaseName -ne "A" } | ForEach-Object { Copy-Item $_.FullName .; cmd /c "C:\ORCA_6.1.1\orca.exe $($_.Name) > $($_.BaseName).out" }
 ```
 
 Adjust the ORCA path and `nprocs` in the inputs to your machine. Expected cost:

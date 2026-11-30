@@ -2,7 +2,7 @@
 
 The reader is the only source of evidence lines; cclib is an independent
 numeric source. A disagreement beyond the tolerance means the value goes to
-review instead of being trusted (plan section 6, "Birim kararı").
+review instead of being trusted.
 
 Unit trap (found 2026-11-28): cclib 1.9rc2 stores ``scfenergies`` in eV using
 1 Eh = 27.21138505 eV (CODATA 2010). Converting back with the CODATA 2018

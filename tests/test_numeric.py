@@ -1,4 +1,4 @@
-"""Numerical contract from the plan (section 6)."""
+"""Numerical contract: unit conversion and relative energies."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ def test_conversion_constant():
     assert math.isclose(KJ_PER_MOL_PER_HARTREE, 2625.4996394799, rel_tol=1e-9)
 
 
-def test_plan_acceptance_example():
+def test_worked_example():
     # G_a = -100.000000 Eh, G_b = -99.999000 Eh, reference a -> 0.00 and +2.63 kJ/mol
     out = relative_energies({"a": -100.000000, "b": -99.999000}, reference="a")
     assert out["a"] == 0.0

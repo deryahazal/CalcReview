@@ -1,4 +1,4 @@
-"""Checks on the test data itself. These must be green from week 1:
+"""Checks on the test data itself. These must always pass:
 if they fail, the golden expectations (not the code) are wrong."""
 
 from __future__ import annotations

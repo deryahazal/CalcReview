@@ -2,7 +2,8 @@
 
 The project's own demo data set: four conformers of 1,2-ethanediol computed with
 one reference protocol, plus six records that each differ from it in one
-deliberate way. All outputs will be **real ORCA calculations**, not edited text.
+deliberate way. All outputs are real ORCA 6.1.1 calculations, not edited text;
+they are not distributed with the repository (see below).
 
 | Record | Conformer | Deviation from the reference protocol |
 |---|---|---|

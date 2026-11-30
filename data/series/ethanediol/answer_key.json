@@ -315,7 +315,7 @@
     },
     {
       "id": "demo_study_yml",
-      "description": "The 60-second demo (study.yml): C is the methanol run, D the single point.",
+      "description": "The demo study (study.yml): C is the methanol run, D the single point.",
       "study": {
         "schema_version": "0.1",
         "series": "ethanediol-conformers-demo",

@@ -1,4 +1,4 @@
-# The "60-second demo" from the plan, on real ORCA outputs once the series is run.
+# Demo study on the real ORCA 6.1.1 outputs of this series.
 # A and B: reference protocol. C: different solvent. D: single point only (no G).
 schema_version: "0.1"
 series: ethanediol-conformers-demo

@@ -182,7 +182,7 @@ def test_lowest_eligible_and_tie():
 
 # §6 ---------------------------------------------------------------------------
 
-def test_relative_energies_plan_example():
+def test_relative_energies_worked_example():
     out = relative_energies({"a": -100.0, "b": -99.999, "c": None}, "a")
     assert out["a"] == 0.0 and round(out["b"], 2) == 2.63 and out["c"] is None
 

@@ -4,8 +4,8 @@ The specification lives in docs/decision_rules.md; section numbers below
 refer to it. A fingerprint is a mapping ``field -> FieldValue`` where a
 FieldValue is a dict with at least ``value`` and ``origin`` (``origin ==
 "not_found"`` marks a value that the output does not print). This is the same
-shape as tests/golden/files/*.json, so the engine can be checked on hand-read
-fingerprints before the ORCA reader exists.
+shape as tests/golden/files/*.json, so the engine is also tested on hand-read
+fingerprints, independently of the ORCA reader.
 """
 
 from __future__ import annotations

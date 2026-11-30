@@ -8,7 +8,7 @@ Writes data/series/ethanediol/inputs/*.inp and starting geometries.
 Conformers come from RDKit ETKDG + MMFF with a fixed seed, so the output is
 reproducible. Four distinct low-energy conformers become A-D. Each gets the
 reference protocol; six records get one deliberate protocol deviation each.
-Running ORCA is left to the user (see data/series/ethanediol/README.md).
+ORCA itself is run separately (see data/series/ethanediol/README.md).
 """
 
 from __future__ import annotations

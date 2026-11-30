@@ -24,7 +24,11 @@ first two differences.
 
 ```powershell
 py -m pip install -e .
+py scripts/fetch_samples.py
 ```
+
+`fetch_samples.py` downloads the ORCA reference outputs used by the example
+and the tests from the cclib repository and verifies their SHA-256 hashes.
 
 ```python
 from pathlib import Path

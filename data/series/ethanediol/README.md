@@ -22,7 +22,7 @@ py -m pip install -e ".[series]"
 py scripts/make_series_inputs.py
 ```
 
-## Running the series (ORCA 6.1.1, done by the user)
+## Running the series (ORCA 6.1.1)
 
 ORCA is free for academic use after registration at the ORCA forum. Parallel
 runs need the full path to the `orca` executable and MS-MPI on Windows.

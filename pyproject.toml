@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "calcreview"
-version = "0.1.0"
+version = "0.1.1"
 description = "Auditable relative-energy tables from ORCA outputs: every value linked to its source line, every exclusion explained."
 readme = "README.md"
 license = "BSD-3-Clause"

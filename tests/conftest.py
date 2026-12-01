@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EXTERNAL = ROOT / "data" / "external"
 GOLDEN = ROOT / "tests" / "golden"
 SCHEMAS = ROOT / "schemas"
+STUDY_SCHEMA_PATH = ROOT / "src" / "calcreview" / "schemas" / "study.schema.json"
 
 
 def load_json(path: Path):

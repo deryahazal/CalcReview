@@ -25,35 +25,41 @@ first two differences.
 ```powershell
 py -m pip install -e .
 py scripts/fetch_samples.py
+calcreview audit data/external --study examples/study.example.yml --out review
 ```
 
 `fetch_samples.py` downloads the ORCA reference outputs used by the example
 and the tests from the cclib repository and verifies their SHA-256 hashes.
 
-```python
-from pathlib import Path
-import yaml
-from calcreview import audit
+The study file names the output files, the purpose, the energy to compare
+(E or G) and the reference record; see
+[study.schema.json](src/calcreview/schemas/study.schema.json) and
+[docs/decision_rules.md](docs/decision_rules.md). The output folder receives:
 
-study = yaml.safe_load(Path("examples/study.example.yml").read_text())
-files = [Path("data/external") / r["file"] for r in study["records"]]
-result = audit(files, study)
-```
+| File | Content |
+|---|---|
+| `report.html` | Single-file report: relative energies, the reason for every excluded record with its source lines, and the protocol fingerprints side by side |
+| `energies.csv` | Raw and relative energies and Boltzmann weights at full precision |
+| `findings.json` | Decisions, failing fields and the evidence for each value |
+| `run.json` | CalcReview version and the SHA-256 of every input file |
+| `study.yml` | A copy of the study definition |
 
-The study file declares the purpose, the target energy (E or G) and the
-reference record; see [schemas/study.schema.json](schemas/study.schema.json)
-and [docs/decision_rules.md](docs/decision_rules.md).
+The exit code is 0 when every record can be used as declared, 1 when a record
+is excluded or the reference cannot be used, and 2 when the audit could not
+run. An existing report is replaced only with `--overwrite`.
+
+From Python, `calcreview.audit(files, study)` returns the same decisions.
+
+## Status
+
+Reads ORCA text outputs; verified on ORCA 6.0.1 and 6.1.1. The decision rules
+are tested on hand-read golden cases and on a series of real ORCA 6.1.1
+calculations of 1,2-ethanediol conformers
+([data/series/ethanediol](data/series/ethanediol/README.md)).
 
 ## Citation
 
-```bibtex
-@software{calcreview,
-  title   = {CalcReview: auditable relative-energy tables from ORCA outputs},
-  author  = {{The CalcReview contributors}},
-  year    = {2026},
-  version = {0.0.1}
-}
-```
+See [CITATION.cff](CITATION.cff).
 
 ## License
 

@@ -10,9 +10,9 @@ import yaml
 from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
 
-from conftest import EXTERNAL, ROOT, SCHEMAS, golden_cases, golden_files, load_json
+from conftest import EXTERNAL, ROOT, SCHEMAS, STUDY_SCHEMA_PATH, golden_cases, golden_files, load_json
 
-STUDY_SCHEMA = load_json(SCHEMAS / "study.schema.json")
+STUDY_SCHEMA = load_json(STUDY_SCHEMA_PATH)
 CASE_SCHEMA = load_json(SCHEMAS / "golden_case.schema.json")
 REGISTRY = Registry().with_resource("study.schema.json", Resource.from_contents(STUDY_SCHEMA))
 CASE_VALIDATOR = Draft202012Validator(CASE_SCHEMA, registry=REGISTRY)

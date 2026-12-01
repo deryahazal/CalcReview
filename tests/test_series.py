@@ -12,11 +12,11 @@ import pytest
 from jsonschema import Draft202012Validator
 
 import calcreview
-from conftest import ROOT, SCHEMAS, assert_matches_expected, load_json
+from conftest import ROOT, STUDY_SCHEMA_PATH, assert_matches_expected, load_json
 
 SERIES = ROOT / "data" / "series" / "ethanediol"
 KEY = load_json(SERIES / "answer_key.json")
-STUDY_VALIDATOR = Draft202012Validator(load_json(SCHEMAS / "study.schema.json"))
+STUDY_VALIDATOR = Draft202012Validator(load_json(STUDY_SCHEMA_PATH))
 
 
 def _outputs_dir():

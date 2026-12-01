@@ -4,11 +4,19 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "calcreview"
-version = "0.0.1"
+version = "0.1.0"
 description = "Auditable relative-energy tables from ORCA outputs: every value linked to its source line, every exclusion explained."
 readme = "README.md"
 license = "BSD-3-Clause"
 license-files = ["LICENSE"]
+authors = [{ name = "Derya Hazal Yıldırım" }]
+keywords = ["ORCA", "computational chemistry", "conformers", "Gibbs free energy", "reproducibility"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Chemistry",
+]
 requires-python = ">=3.10"
 dependencies = [
     # cclib 1.8.1 (latest stable) crashes on ORCA 6.0.1 outputs; 2.0a1 returns empty data.
@@ -29,11 +37,18 @@ series = [
     "rdkit>=2024.9",
 ]
 
+[project.urls]
+Repository = "https://github.com/deryahazal/CalcReview"
+Changelog = "https://github.com/deryahazal/CalcReview/blob/main/CHANGELOG.md"
+
 [project.scripts]
 calcreview = "calcreview.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+calcreview = ["schemas/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

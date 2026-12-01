@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/calcreview/calcreview/schemas/study.schema.json",
+  "$id": "https://github.com/deryahazal/CalcReview/schemas/study.schema.json",
   "title": "CalcReview study definition",
   "description": "Declares which calculations belong together, which energy is compared and which protocol fields must be identical. Draft v0.1.",
   "type": "object",

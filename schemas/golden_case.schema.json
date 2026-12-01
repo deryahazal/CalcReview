@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/calcreview/calcreview/schemas/golden_case.schema.json",
+  "$id": "https://github.com/deryahazal/CalcReview/schemas/golden_case.schema.json",
   "title": "CalcReview golden acceptance case",
   "description": "A study definition plus the decisions CalcReview must produce. Keys present under a record are checked; absent keys are not.",
   "type": "object",

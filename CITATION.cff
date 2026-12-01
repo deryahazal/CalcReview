@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use CalcReview, please cite it as below."
+title: "CalcReview: auditable relative-energy tables from ORCA outputs"
+type: software
+authors:
+  - family-names: "Yıldırım"
+    given-names: "Derya Hazal"
+repository-code: "https://github.com/deryahazal/CalcReview"
+version: 0.1.0
+date-released: 2026-12-01
+license: BSD-3-Clause
+abstract: >-
+  CalcReview examines a set of ORCA outputs before their energies are compared. For
+  every record it extracts the computational protocol (method, basis set, dispersion,
+  integral approximations, grid, solvation model, Hessian method and thermochemistry
+  settings), ties each value to its source line, and decides whether the record may
+  enter a relative-energy ranking for the declared purpose. Excluded records are
+  reported with the fields and lines responsible, in a single-file HTML report and in
+  CSV and JSON files.
+keywords:
+  - ORCA
+  - computational chemistry
+  - conformers
+  - Gibbs free energy
+  - reproducibility

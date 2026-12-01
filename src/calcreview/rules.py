@@ -168,7 +168,10 @@ def evaluate(fingerprints: Mapping[str, Fingerprint], study: Mapping[str, Any],
         for rid in order:
             records[rid] = {"decision": NOT_APPLICABLE,
                             "reason_fields": [DUPLICATE_REASON] if rid in duplicates else [],
-                            "relative_energy_kj_mol": None, "boltzmann_weight": None, "evidence": []}
+                            "findings": {}, "relative_energy_kj_mol": None, "boltzmann_weight": None,
+                            "evidence": []}
+            if rid in duplicates:
+                records[rid]["duplicate_of"] = seen[content_hashes[rid]]
         return {"records": records}
 
     fixed = fixed_fields(purpose, target, study.get("allowed_to_vary", ()))
@@ -184,7 +187,8 @@ def evaluate(fingerprints: Mapping[str, Fingerprint], study: Mapping[str, Any],
         fp = fingerprints[rid]
         if rid in duplicates:
             decisions[rid] = NOT_APPLICABLE
-            records[rid] = {"decision": NOT_APPLICABLE, "reason_fields": [DUPLICATE_REASON], "evidence": []}
+            records[rid] = {"decision": NOT_APPLICABLE, "reason_fields": [DUPLICATE_REASON], "findings": {},
+                            "duplicate_of": seen[content_hashes[rid]], "evidence": []}
             continue
         findings = dict(check_requirements(fp, target, minimum_required))
         evidence: list[dict[str, Any]] = []
@@ -207,7 +211,8 @@ def evaluate(fingerprints: Mapping[str, Fingerprint], study: Mapping[str, Any],
             if status == MISMATCH:
                 cite(rid, field)
         decisions[rid] = combine(findings)
-        records[rid] = {"decision": decisions[rid], "reason_fields": sorted(findings), "evidence": evidence}
+        records[rid] = {"decision": decisions[rid], "reason_fields": sorted(findings),
+                        "findings": dict(sorted(findings.items())), "evidence": evidence}
 
     energy_field = TARGET_ENERGY_FIELD[target]
     energies = {rid: (fingerprints[rid].get(energy_field) or {}).get("value")
@@ -226,7 +231,8 @@ def evaluate(fingerprints: Mapping[str, Fingerprint], study: Mapping[str, Any],
         records[rid]["relative_energy_kj_mol"] = rel.get(rid)
         records[rid]["boltzmann_weight"] = weights.get(rid)
 
-    result: dict[str, Any] = {"records": records, "reference": ref_id}
+    # "baseline" is the record whose protocol the others were compared with.
+    result: dict[str, Any] = {"records": records, "reference": ref_id, "baseline": baseline}
     if ref_error:
         result["reference_error"] = ref_error
     if tie:

@@ -12,7 +12,7 @@ Each field value is stored together with its **origin**:
 | `output_line` | Read from a specific line of the ORCA output (line number + quote kept). |
 | `property_json` | Read from `*.property.json` (ORCA 6.1+). Planned, not read yet. |
 | `input_echo` | Read from the echoed input block (`\|  1> ! ...`). Shows what was *asked*, not what was *done*. |
-| `user` | Declared in `study.yml`. Never overrides an observation. Planned. |
+| `user` | Declared in `study.yml` (`expected_protocol`). Shown next to the observed values in the report; never overrides an observation. |
 | `version_default` | Inferred from the documented default of that ORCA version. Always shown as an assumption. |
 
 Absence is never silently filled: a field the output does not print is `null`
@@ -57,7 +57,7 @@ with origin `not_found`, plus the section and line range that was searched.
 ## Traps already seen in real files
 
 - **Contributor banner.** ORCA prints contributor names with keywords such as
-  "COSX", "RIJCOSX", "SMD" and "SCF Hessian" near the top (lines ~60–120).
+  "COSX", "RIJCOSX", "SMD" and "SCF Hessian" near the top (lines ~60-120).
   These are never evidence of a setting.
 - **Same input line, different protocol.** All three water files echo
   `! HF NOCOSX NORI STO-3G TightSCF SP CPCM`; they differ in `%cpcm` block

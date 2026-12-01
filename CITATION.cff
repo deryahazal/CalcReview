@@ -6,6 +6,14 @@ authors:
   - family-names: "Yıldırım"
     given-names: "Derya Hazal"
 repository-code: "https://github.com/deryahazal/CalcReview"
+doi: 10.5281/zenodo.24711507
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24711507
+    description: "All versions (concept DOI)"
+  - type: doi
+    value: 10.5281/zenodo.24711508
+    description: "Version 0.1.0"
 version: 0.1.0
 date-released: 2026-12-01
 license: BSD-3-Clause

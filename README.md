@@ -1,5 +1,7 @@
 # CalcReview
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24711507.svg)](https://doi.org/10.5281/zenodo.24711507)
+
 Auditable relative-energy tables from ORCA outputs.
 
 ## Abstract
@@ -59,7 +61,8 @@ calculations of 1,2-ethanediol conformers
 
 ## Citation
 
-See [CITATION.cff](CITATION.cff).
+See [CITATION.cff](CITATION.cff). Archived on Zenodo as
+[doi:10.5281/zenodo.24711507](https://doi.org/10.5281/zenodo.24711507).
 
 ## License
 

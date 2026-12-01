@@ -14,5 +14,5 @@ output text has not been confirmed yet, so the files are fetched rather than
 committed.
 
 ```powershell
-py scripts/fetch_samples.py
+python scripts/fetch_samples.py
 ```

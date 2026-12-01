@@ -66,5 +66,5 @@ def external_dir() -> Path:
     names = [f["name"] for f in manifest["files"]] + [s["name"] for s in manifest["synthetic"]]
     missing = [n for n in names if not (EXTERNAL / n).exists()]
     if missing:
-        pytest.skip(f"reference files missing ({len(missing)}); run: py scripts/fetch_samples.py")
+        pytest.skip(f"reference files missing ({len(missing)}); run: python scripts/fetch_samples.py")
     return EXTERNAL

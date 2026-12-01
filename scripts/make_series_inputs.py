@@ -1,8 +1,8 @@
 """Generate ORCA 6.1 inputs for the 1,2-ethanediol conformer series.
 
 Usage:
-    py -m pip install -e ".[series]"
-    py scripts/make_series_inputs.py
+    python -m pip install -e ".[series]"
+    python scripts/make_series_inputs.py
 
 Writes data/series/ethanediol/inputs/*.inp and starting geometries.
 Conformers come from RDKit ETKDG + MMFF with a fixed seed, so the output is

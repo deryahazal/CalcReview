@@ -1,9 +1,9 @@
 """Re-run the 2026-11-26 rival comparison (GoodVibes --check and cclib parsing).
 
 Usage:
-    py scripts/fetch_samples.py
-    py scripts/rival_check.py
-    py scripts/rival_check.py --cclib-python path/to/other/python.exe --json rival.json
+    python scripts/fetch_samples.py
+    python scripts/rival_check.py
+    python scripts/rival_check.py --cclib-python path/to/other/python.exe --json rival.json
 
 GoodVibes runs in the current interpreter (pinned to 4.4.0 in the dev extra).
 Each --cclib-python interpreter is asked to parse every real reference file, so
@@ -209,7 +209,7 @@ def main() -> int:
 
     missing = [f for f in REAL_OUTPUTS + ["SYN_truncated.out", "SYN_imag.out"] if not (EXTERNAL / f).exists()]
     if missing:
-        print(f"missing reference files {missing}; run: py scripts/fetch_samples.py", file=sys.stderr)
+        print(f"missing reference files {missing}; run: python scripts/fetch_samples.py", file=sys.stderr)
         return 1
 
     gv = goodvibes_scenarios()

@@ -19,8 +19,8 @@ Starting geometries: RDKit ETKDGv3 + MMFF with a fixed seed, mirror images
 removed (see `conformers.md`). Regenerate with:
 
 ```powershell
-py -m pip install -e ".[series]"
-py scripts/make_series_inputs.py
+python -m pip install -e ".[series]"
+python scripts/make_series_inputs.py
 ```
 
 ## Running the series (ORCA 6.1.1)

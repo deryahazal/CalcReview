@@ -25,8 +25,8 @@ first two differences.
 ## Usage
 
 ```powershell
-py -m pip install -e .
-py scripts/fetch_samples.py
+python -m pip install -e .
+python scripts/fetch_samples.py
 calcreview audit data/external --study examples/study.example.yml --out review
 ```
 

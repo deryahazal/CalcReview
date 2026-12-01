@@ -1,8 +1,8 @@
 """Fetch the pinned third-party ORCA reference files and build the synthetic variants.
 
 Usage:
-    py scripts/fetch_samples.py            # download + verify + build synthetic files
-    py scripts/fetch_samples.py --verify   # only verify what is already on disk
+    python scripts/fetch_samples.py            # download + verify + build synthetic files
+    python scripts/fetch_samples.py --verify   # only verify what is already on disk
 
 Files land in data/external/ (git-ignored). Every real file is checked against the
 SHA-256 in data/external/manifest.json; a mismatch is an error, never a warning.

@@ -18,7 +18,7 @@ from .reader import read_orca
 from .rules import evaluate
 from .study import StudyError, load_study, study_problems
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"
 
 DECISIONS = ("eligible", "mismatch", "insufficient_evidence", "not_applicable")
 

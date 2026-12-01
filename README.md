@@ -13,6 +13,13 @@ thermochemistry settings), ties each value to its source line, and decides
 whether the record may enter a relative-energy ranking for the declared
 purpose. Excluded records are reported with the fields and lines responsible.
 
+## Context
+
+I have found in my chemistry and chemical engineering work that the conditions
+under which a value was measured or computed matter as much as the value itself.
+CalcReview carries that principle to quantum-chemical energy tables, so that a table
+prepared by one researcher can be checked by another from the source files.
+
 ## Motivation
 
 Protocol differences that alter relative energies often leave no trace in the
